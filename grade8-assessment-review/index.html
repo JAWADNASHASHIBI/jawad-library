@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مراجعة الصف الثامن</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;800&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a patient teacher's notebook — clear, encouraging, exam-focused
+   IDEA: a squared maths exercise book, checked in red pen
+   PICTURE: topic map of the 15 exam topics as notebook tabs, then worked examples and a live worksheet
+   COLOUR and TYPE: blue ink #1d3c78 on squared paper, red pen #c9302c, highlighter yellow; Noto Kufi titles, Noto Naskh body
+   LAYOUT: header band → topic tabs → review cards → worksheet with score bar */
+:root{color-scheme:light dark;--bg:light-dark(#fbfcff,#0f1626);--paper:light-dark(#ffffff,#172138);--ink:light-dark(#1b2333,#e6ebf5);--blue:light-dark(#1d3c78,#9db8f0);--red:light-dark(#c9302c,#ff8a80);--ok:light-dark(#1f7a3a,#7fd69a);--hl:light-dark(#fff1a8,#4a4216);--line:light-dark(#dbe3f3,#26324d);--mute:light-dark(#5a6478,#9aa6bd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Naskh Arabic",serif;overflow-x:clip;
+background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:24px 24px}
+h1,h2,h3{font-family:"Noto Kufi Arabic",sans-serif;line-height:1.3;text-wrap:balance;margin:0}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:auto}
+header.band{background:var(--blue);color:#fff;padding-bottom:28px}
+:root[data-theme=dark] header.band,:root:not([data-theme=light]) header.band{background:light-dark(#1d3c78,#1a2d57)}
+header h1{font-size:clamp(28px,5vw,46px)}
+header p{margin:.4em 0 0;opacity:.92;max-width:62ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:15px}
+.meta span{background:rgba(255,255,255,.14);padding:4px 12px;border-radius:20px}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav a{flex:none;text-decoration:none;color:var(--blue);font-family:"Noto Kufi Arabic";font-size:14px;padding:8px 14px;border:1.5px solid var(--blue);border-radius:22px;min-height:40px;display:flex;align-items:center}
+nav a.main{background:var(--blue);color:var(--paper)}
+.tabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:10px;margin-top:18px}
+.tabs a{background:var(--paper);border:1px solid var(--line);border-inline-start:5px solid var(--blue);padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:15px;line-height:1.4}
+.tabs b{display:block;color:var(--blue);font-family:"Noto Kufi Arabic";font-size:12px}
+h2{font-size:clamp(24px,3.4vw,34px);color:var(--blue);margin-bottom:6px}
+.lead{color:var(--mute);margin:0 0 18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px clamp(14px,3vw,26px);margin:16px 0;box-shadow:0 2px 0 var(--line)}
+.card h3{font-size:19px;color:var(--blue);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.card h3 small{font:13px "Noto Naskh Arabic";color:var(--mute)}
+.rule{background:var(--hl);padding:8px 12px;border-radius:6px;margin:10px 0}
+.ex{border-inline-start:3px solid var(--red);padding:2px 14px;margin:10px 0}
+.ex b.t{color:var(--red);font-family:"Noto Kufi Arabic";font-size:13px}
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:"Cambria Math","Times New Roman",serif;white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.85em;line-height:1.1;margin:0 2px}.fr>span:first-child{border-bottom:1.3px solid currentColor;padding:0 3px}
+.tip{color:var(--red);font-size:15px}
+svg{max-width:100%;height:auto;display:block;margin:8px auto}
+svg text{fill:var(--ink);font:15px "Noto Naskh Arabic",serif}
+svg .s{stroke:var(--ink);fill:none;stroke-width:2}
+svg .a{stroke:var(--red);fill:none;stroke-width:1.8}
+#ws .q{position:relative}
+.qh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-family:"Noto Kufi Arabic";font-size:15px;color:var(--blue);margin-bottom:6px}
+.qh em{font-style:normal;color:var(--mute);font-size:13px}
+.opts{display:grid;gap:6px;margin:8px 0}
+.opts label{display:flex;gap:10px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer;min-height:44px}
+.opts input{width:20px;height:20px;accent-color:var(--blue)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+input.n{font:16px/1 "Noto Naskh Arabic";padding:10px 12px;width:150px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);direction:ltr;text-align:center}
+button{font:600 15px "Noto Kufi Arabic";padding:9px 18px;min-height:44px;border-radius:8px;border:1.5px solid var(--blue);background:var(--blue);color:var(--paper);cursor:pointer}
+button.g{background:transparent;color:var(--blue)}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.fb{font-weight:700;min-height:1.5em}.fb.ok{color:var(--ok)}.fb.no{color:var(--red)}
+.q.ok{border-color:var(--ok)}.q.no{border-color:var(--red)}
+details.sol{margin-top:8px;background:var(--bg);border-radius:8px;padding:6px 12px}
+details.sol summary{cursor:pointer;color:var(--red);font-family:"Noto Kufi Arabic";font-size:14px}
+.score{position:sticky;bottom:0;background:var(--paper);border-top:2px solid var(--blue);padding:12px max(5vw,16px);display:flex;gap:12px;align-items:center;flex-wrap:wrap;z-index:5}
+.bar{flex:1 1 200px;height:12px;background:var(--line);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+.hrow{display:grid;grid-template-columns:5.5em 1fr;gap:8px;align-items:center;font-size:15px;margin:4px 0}.hrow div{background:var(--line);height:20px;border-radius:3px}.hrow div i{display:block;height:100%;background:var(--blue);border-radius:3px}
+.axis{display:grid;grid-template-columns:5.5em 1fr;font-size:12px;color:var(--mute)}.axis div{display:flex;justify-content:space-between;direction:ltr}
+footer{background:var(--paper);border-top:1px solid var(--line);font-size:14px;color:var(--mute);text-align:center}
+table.t{border-collapse:collapse;margin:8px 0;min-width:220px}table.t td,table.t th{border:1px solid var(--line);padding:4px 14px;text-align:center}table.t th{background:var(--blue);color:var(--paper);font-weight:600}
+@media print{nav,.score,button,.row button{display:none!important}body{background:#fff}.card{break-inside:avoid;box-shadow:none}details.sol{display:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>مراجعة وورقة عمل: مهمة التقييم في الرياضيات</h1>
+<p>تحضير لمهمة التقييم للصف الثامن — الفصل الأول 2026. راجِع القاعدة والمثال المحلول في كل موضوع، ثم حُلَّ ورقة العمل وافحص إجاباتك فورًا.</p>
+<div class="meta"><span>المعلمة: رانية أبو الهوا</span><span>صفوف الثوامن</span><span>15 موضوعًا · 35 سؤال تدريب</span></div>
+</div></header>
+<nav class="scroll" aria-label="أقسام الصفحة"><a class="main" href="#review">المراجعة</a><a class="main" href="#ws">ورقة العمل</a><a href="#t1">المعادلات</a><a href="#t2">النسبة</a><a href="#t3">المثلث</a><a href="#t4">التوازي</a><a href="#t5">الأقواس</a><a href="#t6">الجذور</a><a href="#t7">فيثاغورس</a><a href="#t8">الإحصاء</a><a href="#t9">النسبة المئوية</a><a href="#t10">الدائرة</a><a href="#t11">الرسم البياني</a><a href="#t12">الأسطوانة</a><a href="#t13">الكسور</a><a href="#t14">المحيط</a><a href="#t15">الاحتمال</a></nav>
+
+<main>
+<section class="band" id="review"><div class="wrap">
+<h2>أولًا: صفحة المراجعة</h2>
+<p class="lead">كل بطاقة فيها القاعدة التي تحتاجها، ومثال محلول بأعداد مختلفة عن الامتحان، وتنبيه للأخطاء الشائعة.</p>
+<div class="tabs" id="tabs"></div>
+<div id="cards"></div>
+</div></section>
+
+<section class="band" id="ws" style="padding-bottom:90px"><div class="wrap">
+<h2>ثانيًا: ورقة العمل</h2>
+<p class="lead">اكتب الإجابة أو اختر واحدة، ثم اضغط «تحقّق». يمكنك فتح الحل بعد المحاولة. في أسئلة π اكتب المعامل فقط (مثلًا 25π ← اكتب 25).</p>
+<div id="qs"></div>
+</div></section>
+</main>
+
+<div class="score" aria-live="polite"><b id="sc">النتيجة: 0 / 35</b><div class="bar"><i id="sb"></i></div><button class="g" id="reset">ابدأ من جديد</button></div>
+
+<footer class="band">© جواد النشاشيبي — مجاني للاستخدام التعليمي، ليس للبيع · رخصة CC BY-NC 4.0<br>أُعدّت لصفوف الثوامن مع المعلمة رانية أبو الهوا</footer>
+
+<script>
+{
+const F=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const M=s=>`<span class="m">${s}</span>`;
+
+const figPar=(given,pos,lab)=>`<svg viewBox="0 0 320 170" width="320"><line class="s" x1="20" y1="45" x2="300" y2="45"/><line class="s" x1="20" y1="125" x2="300" y2="125"/><text x="304" y="50">a</text><text x="304" y="130">b</text><line class="s" x1="200" y1="10" x2="110" y2="165"/><text x="204" y="18">c</text>${pos}<text x="20" y="38" style="font-size:12px">a ∥ b</text></svg>`;
+const figTri=`<svg viewBox="0 0 340 190" width="320"><polyline class="s" points="60,160 150,30 230,160 60,160"/><line class="s" x1="230" y1="160" x2="320" y2="160"/><text x="45" y="180">B</text><text x="144" y="22">A</text><text x="222" y="182">C</text><text x="312" y="182">D</text><text x="78" y="152">73°</text><text x="138" y="62">52°</text><path class="a" d="M255,160 A25,25 0 0 0 218,140"/><text x="252" y="138" fill="var(--red)">؟</text></svg>`;
+const figRect=`<svg viewBox="0 0 300 200" width="300"><rect class="s" x="40" y="20" width="220" height="150"/><line class="a" x1="40" y1="170" x2="260" y2="20" stroke-dasharray="6 5"/><text x="140" y="192">40 م</text><text x="2" y="100">30 م</text><text x="150" y="90">d</text></svg>`;
+const figCirc=`<svg viewBox="0 0 220 160" width="220"><circle class="s" cx="110" cy="80" r="65"/><line class="s" x1="45" y1="80" x2="110" y2="80"/><circle cx="110" cy="80" r="3" fill="currentColor"/><text x="65" y="72">5 سم</text><text x="104" y="100">O</text></svg>`;
+const figCyl=`<svg viewBox="0 0 200 220" width="180"><ellipse class="s" cx="90" cy="35" rx="60" ry="16"/><path class="s" d="M30,35 V180 M150,35 V180 M30,180 A60,16 0 0 0 150,180"/><path class="s" d="M30,180 A60,16 0 0 1 150,180" stroke-dasharray="5 5"/><line class="a" x1="90" y1="35" x2="150" y2="35"/><text x="110" y="28">r=4</text><text x="160" y="112">h=10</text></svg>`;
+const figHouse=`<svg viewBox="0 0 300 230" width="280"><polyline class="s" points="50,110 150,30 250,110"/><rect class="s" x="50" y="110" width="200" height="90"/><text x="70" y="65">3x</text><text x="218" y="65">3x</text><text x="140" y="222">4x</text><text x="256" y="160">2x</text></svg>`;
+const figGraph=(()=>{let g='';for(let i=0;i<=8;i++)g+=`<line x1="${40+i*30}" y1="20" x2="${40+i*30}" y2="200" stroke="var(--line)"/>`;for(let j=0;j<=6;j++)g+=`<line x1="40" y1="${200-j*30}" x2="280" y2="${200-j*30}" stroke="var(--line)"/><text x="10" y="${205-j*30}" style="font-size:12px">${j*5}</text>`;for(let i=0;i<=8;i++)g+=`<text x="${36+i*30}" y="218" style="font-size:12px">${i}</text>`;return `<svg viewBox="0 0 300 250" width="300">${g}<line class="s" x1="40" y1="200" x2="285" y2="200"/><line class="s" x1="40" y1="200" x2="40" y2="15"/><line stroke="var(--red)" stroke-width="2.5" x1="40" y1="20" x2="220" y2="200"/><text x="110" y="244" style="font-size:13px">الزمن بالدقائق</text><text x="46" y="14" style="font-size:13px">كمية الماء (م³)</text></svg>`})();
+const bars=[["أيلول",80],["تشرين أول",60],["تشرين ثاني",100],["كانون أول",40]];
+const figBars=`<div style="max-width:420px;margin:8px auto">${bars.map(([m,v])=>`<div class="hrow"><span>${m}</span><div><i style="width:${v/120*100}%"></i></div></div>`).join('')}<div class="axis"><span></span><div><span>0</span><span>40</span><span>80</span><span>120</span></div></div><div style="text-align:center;font-size:13px;color:var(--mute)">المبلغ بالشاقل</div></div>`;
+
+const topics=[
+["المعادلات الخطية","س1، س8",`لحل المعادلة نُبقي الطرفين متساويين: نفتح الأقواس، نجمع الحدود المتشابهة، ننقل الحدود (مع تغيير الإشارة)، ثم نقسم على معامل x.`,`حلّ: ${M("7 − ½(4x + 6) = x − 8")}<br>نفتح القوس: ${M("7 − 2x − 3 = x − 8")} ← ${M("4 − 2x = x − 8")} ← ${M("12 = 3x")} ← ${M("x = 4")}.<br>تحقّق: ${M("7 − ½(22) = −4")} و ${M("4 − 8 = −4")} ✓`,`عند ضرب القوس بعدد سالب تتغيّر إشارة كل حد داخله. وإذا أُعطيت خيارات، عوّض كل خيار وافحص.`],
+["النسبة والتناسب ومقياس الرسم","س2، س10، س15",`النسبة a : b تُكتب بالترتيب المطلوب في السؤال وتُبسَّط بالقسمة على القاسم المشترك. التناسب الطردي: ${M("Y ÷ X")} ثابت. مقياس الرسم = الطول في الرسم : الطول في الواقع (بنفس الوحدة).`,`في نادٍ 3 مدربين لكل 15 لاعبًا: المدربون : اللاعبون = ${M("3 : 15 = 1 : 5")}، واللاعبون : المدربون = ${M("5 : 1")}.<br>صورة نحلة طولها 8 سم وطولها الحقيقي 2 سم: المقياس ${M("8 : 2 = 4 : 1")} (تكبير 4 مرات).`,`انتبه لترتيب النسبة! «بين الأول والثاني» تعني الأول : الثاني.`],
+["زوايا المثلث والزاوية الخارجية","س3، س6",`مجموع زوايا المثلث 180°. الزاوية الخارجية = مجموع الزاويتين الداخليتين غير المجاورتين لها (لأنها والزاوية المجاورة لها على مستقيم = 180°). في المثلث متساوي الساقين زاويتا القاعدة متساويتان، وضلع القاعدة يقابل الزاوية المختلفة.`,`زاويتان في مثلث: 50° و 80°. الثالثة = ${M("180 − 50 − 80 = 50°")}، إذن المثلث متساوي الساقين (زاويتان 50°)، والقاعدة هي الضلع المقابل لزاوية 80°.<br>الزاوية الخارجية عند الرأس الثالث = ${M("50 + 80 = 130°")}.`,`للتعليل اكتب: «مجموع زوايا المثلث 180°» و «الزاويتان على مستقيم مجموعهما 180°».`],
+["زوايا المستقيمات المتوازية","س4",`عندما يقطع مستقيمٌ مستقيمين متوازيين: الزوايا المتناظرة متساوية، الزوايا المتبادلة متساوية، والزاويتان الداخليتان في جهة واحدة مجموعهما 180°.`,`إذا كانت زاوية معطاة 72° و α مناظرة لها ← ${M("α = 72°")} (زوايا متناظرة).<br>إذا كانت β داخلية في نفس الجهة مع زاوية 130° ← ${M("β = 180 − 130 = 50°")}.`,`اكتب اسم العلاقة في التعليل: متناظرة / متبادلة / داخلية في جهة واحدة.`],
+["فتح الأقواس والحدود المتشابهة","س5",`${M("a(b + c) = ab + ac")}. ثم نجمع حدود x معًا والأعداد معًا.`,`${M("3(x + 2) − 5(x − 4) = 3x + 6 − 5x + 20 = −2x + 26")}`,`${M("−5 × −4 = +20")} — أكثر خطأ شائع هنا.`],
+["الجذور التربيعية","س7",`لتقدير ${M("√n")} نبحث عن مربعين كاملين حوله. مثلًا ${M("49 < 55 < 64")} إذن ${M("7 < √55 < 8")}. لمقارنة جذر بكسر نربّع الطرفين.`,`قارن ${M("√15")} مع ${F(11,3)}: نربّع ← 15 و ${M("121 ÷ 9 ≈ 13.4")}. بما أن 15 أكبر، فإن ${M("√15")} أكبر.`,`${M("8² = 64")} و ${M("9² = 81")}: احفظ المربعات حتى ${M("15² = 225")}.`],
+["نظرية فيثاغورس","س9",`في المثلث قائم الزاوية: ${M("a² + b² = c²")} حيث c الوتر (مقابل الزاوية القائمة). قطر المستطيل يقسمه إلى مثلثين قائمين.`,`مستطيل 12 م × 9 م: ${M("d² = 12² + 9² = 144 + 81 = 225")} ← ${M("d = 15")} م.<br>حبل طوله 18 م مع ترك 1 م عند كل طرف: نحتاج ${M("15 + 2 = 17 ≤ 18")} ← يكفي.`,`لا تنسَ أخذ الجذر في النهاية، ولا تنسَ الزيادات عند الطرفين.`],
+["الإحصاء: المتوسط والوسيط والمنوال","س11",`المتوسط = مجموع القيم ÷ عددها (في الجدول: نضرب كل قيمة بتكرارها). الوسيط: القيمة في المنتصف بعد الترتيب (إذا كان العدد زوجيًا: متوسط القيمتين الوسطيين). المنوال: القيمة الأكثر تكرارًا.`,`<table class="t"><tr><th>عدد الأهداف</th><th>عدد اللاعبين</th></tr><tr><td>0</td><td>1</td></tr><tr><td>1</td><td>2</td></tr><tr><td>2</td><td>5</td></tr><tr><td>3</td><td>2</td></tr></table>المتوسط = ${M("(0·1 + 1·2 + 2·5 + 3·2) ÷ 10 = 18 ÷ 10 = 1.8")}. الترتيب: 0,1,1,2,2,2,2,2,3,3 ← الوسيط ${M("(2+2)÷2 = 2")}. المنوال 2.`,`المنوال هو القيمة (عدد الأهداف) وليس التكرار!`],
+["النسب المئوية","س12، س13",`النسبة المئوية = (الجزء ÷ الكل) × 100. ولتقدير بدون حساب: 50% نصف، 25% ربع، أكثر من 50% «معظم».`,`ثمن دراجة 500 ₪، ادّخر سامي 150 ₪ في شهرين: ${M("150 ÷ 500 × 100 = 30%")}.<br>صوّت 47% من 400: «ما يقارب النصف».`,`اقرأ قيم الأعمدة من الرسم بدقة، واجمع قبل القسمة على المبلغ الكلي.`],
+["الدائرة","س14",`القطر = 2 × نصف القطر. المساحة ${M("S = πr²")}، المحيط ${M("P = 2πr")}. اترك الإجابة بدلالة π. مضاعفة نصف القطر تضاعف المحيط مرتين، والمساحة 4 مرات.`,`r = 6: المساحة ${M("36π")}، المحيط ${M("12π")}. عند r = 12: المحيط ${M("24π")} (ضعف)، المساحة ${M("144π")} (4 أضعاف).`,`القطعة التي تمر بالمركز من طرف إلى طرف هي القطر، ومن المركز إلى الدائرة نصف القطر.`],
+["قراءة الرسم البياني الخطي","س16",`نقطة البداية على المحور y هي الكمية الابتدائية. معدل التغيّر = مقدار التغيّر في كل دقيقة. الكمية بعد t دقيقة = البداية − المعدل × t.`,`حوض فيه 20 م³ يُفرَّغ بمعدل 4 م³ في الدقيقة: بعد دقيقتين ${M("20 − 8 = 12")}، بعد نصف دقيقة ${M("20 − 2 = 18")}، بعد ربع دقيقة ${M("20 − 1 = 19")}، ويفرغ تمامًا بعد ${M("20 ÷ 4 = 5")} دقائق.`,`نصف دقيقة ← نصف المعدل؛ ربع دقيقة ← ربع المعدل.`],
+["حجم الأسطوانة ومساحة غلافها","س17",`الحجم ${M("V = πr²h")}. مساحة الغلاف (الجانبية) ${M("= 2πrh")}. (المساحة الكلية = الغلاف + ${M("2πr²")}).`,`r = 2، h = 5: الحجم ${M("π·4·5 = 20π")} سم³، الغلاف ${M("2π·2·5 = 20π")} سم².`,`الحجم بوحدة مكعبة (سم³) والمساحة بوحدة مربعة (سم²).`],
+["مقارنة الكسور والأعداد العشرية","س18",`نحوّل الجميع إلى عدد عشري (بسط ÷ مقام) أو إلى مقام مشترك. لا نقارن البسط وحده!`,`رتّب ${F(3,5)}، 0.65، ${F(5,8)}: ${M("0.6 < 0.625 < 0.65")} ← ${F(3,5)} &lt; ${F(5,8)} &lt; 0.65.<br>بدون حاسبة: ${F(3,5)} و ${F(5,8)} ← ${F(24,40)} و ${F(25,40)}.`,`كسر بسطه أكبر ليس بالضرورة أكبر — المقام مهم.`],
+["المحيط والنسبة بين محيطين","س19",`محيط المضلع = مجموع أطوال أضلاعه. في الشكل المركّب لا نحسب الضلع المشترك ضمن محيط الشكل كله، لكن كل مضلع وحده يُحسب بكل أضلاعه.`,`مستطيل ${M("2x × x")} ومثلث متساوي الأضلاع ضلعه ${M("2x")}: محيط المستطيل ${M("6x")}، محيط المثلث ${M("6x")} ← النسبة ${M("1 : 1")}.`,`المثلث المبني على ضلع المستطيل يشترك معه في هذا الضلع — احسبه للمثلث!`],
+["الاحتمال","س20",`احتمال حدث = عدد النتائج المناسبة ÷ عدد كل النتائج (عندما تكون النتائج متساوية الفرص).`,`بطاقات من 1 إلى 10. مضاعفات 3: 3، 6، 9 ← 3 بطاقات. الاحتمال ${F(3,10)}.`,`اكتب المضاعفات كلها ثم عدّها، وبسّط الكسر.`]
+];
+document.getElementById('tabs').innerHTML=topics.map((t,i)=>`<a href="#t${i+1}"><b>${t[1]}</b>${t[0]}</a>`).join('');
+document.getElementById('cards').innerHTML=topics.map((t,i)=>`<article class="card" id="t${i+1}"><h3>${i+1}. ${t[0]}<small>يقابل ${t[1]} في المهمة</small></h3><div class="rule">${t[2]}</div><div class="ex"><b class="t">مثال محلول</b><br>${t[3]}</div><div class="tip">⚠ ${t[4]}</div></article>`).join('');
+
+/* worksheet: type n = numeric answer, c = choice index */
+const Q=[
+[1,"المعادلات",`حلّ المعادلة: ${M("4x + 9 = −7")}`,"n",-4,null,`${M("4x = −16")} ← ${M("x = −4")}`],
+[1,"المعادلات",`حلّ المعادلة وبيّن الخطوات: ${M("6x − ½(8x + 6) = 3(x − 5)")}`,"n",12,null,`${M("6x − 4x − 3 = 3x − 15")} ← ${M("2x − 3 = 3x − 15")} ← ${M("x = 12")}`],
+[2,"النسبة",`في مخيم صيفي يوجد 3 معلمين لكل 24 طالبًا. ما النسبة بين عدد المعلمين وعدد الطلاب؟`,"c",0,["1 : 8","8 : 1","3 : 8","1 : 24"],`${M("3 : 24 = 1 : 8")} — بالترتيب: المعلمون أولًا.`],
+[2,"النسبة",`وما النسبة بين عدد الطلاب وعدد المعلمين؟`,"c",1,["1 : 8","8 : 1","24 : 1","3 : 1"],`${M("24 : 3 = 8 : 1")}`],
+[1,"التناسب",`X تتناسب طرديًا مع Y. عندما ${M("X = 4")} فإن ${M("Y = 10")}. ما قيمة Y عندما ${M("X = 6")}؟`,"n",15,null,`${M("Y ÷ X = 2.5")} ← ${M("Y = 6 × 2.5 = 15")}`],
+[1,"التناسب",`في نفس التناسب، ما قيمة X عندما ${M("Y = 30")}؟`,"n",12,null,`${M("X = 30 ÷ 2.5 = 12")}`],
+[1,"المثلث",`في مثلث زاويتان: 48° و 64°. ما مقدار الزاوية الثالثة (بالدرجات)؟`,"n",68,null,`${M("180 − 48 − 64 = 68°")}`],
+[1,"المثلث",`هل المثلث في السؤال السابق متساوي الساقين؟`,"c",1,["نعم","لا، لأن زواياه الثلاث مختلفة"],`زواياه 48°، 64°، 68° — لا توجد زاويتان متساويتان.`],
+[2,"الزاوية الخارجية",`النقاط B, C, D على مستقيم واحد. ${M("∠A = 52°")}، ${M("∠B = 73°")}. احسب الزاوية الخارجية ${M("∠ACD")}.${figTri}`,"n",125,null,`الزاوية الخارجية = مجموع الداخليتين غير المجاورتين: ${M("52 + 73 = 125°")}. (أو: ${M("∠ACB = 55°")} و ${M("180 − 55 = 125°")}).`],
+[2,"التوازي",`احسب α.${figPar(0,`<text x="196" y="36">72°</text><path class="a" d="M198,45 A18,18 0 0 0 189,30"/><text x="156" y="118" fill="var(--red)">α</text><path class="a" d="M151,125 A18,18 0 0 0 142,110"/>`)}`,"n",72,null,`α والزاوية 72° متناظرتان، والزوايا المتناظرة متساوية: ${M("α = 72°")}.`],
+[2,"التوازي",`احسب β.${figPar(0,`<text x="196" y="72">130°</text><path class="a" d="M197,45 A18,18 0 0 1 171,60"/><text x="156" y="118" fill="var(--red)">β</text><path class="a" d="M151,125 A18,18 0 0 0 142,110"/>`)}`,"n",50,null,`الزاويتان داخليتان في جهة واحدة، مجموعهما 180°: ${M("β = 180 − 130 = 50°")}.`],
+[2,"الأقواس",`افتح الأقواس واجمع الحدود المتشابهة: ${M("5(x − 2) − 3(x + 4)")}`,"c",0,[M("2x − 22"),M("2x + 2"),M("2x − 10"),M("8x − 22")],`${M("5x − 10 − 3x − 12 = 2x − 22")}`],
+[2,"الجذور",`العدد ${M("√50")} هو:`,"c",0,["أكبر من 7","أصغر من 7","يساوي 7"],`${M("7² = 49 < 50")} ← ${M("√50 > 7")}`],
+[3,"الجذور",`اختر الإجابة الصحيحة:`,"c",1,[`${M("√20")} &gt; ${F(9,2)}`,`${M("√20")} &lt; ${F(9,2)}`,`${M("√20")} = ${F(9,2)}`],`نربّع: 20 مقابل ${M("81 ÷ 4 = 20.25")}. إذن ${M("√20")} أصغر.`],
+[3,"فيثاغورس",`ساحة مستطيلة 40 م × 30 م. احسب طول قطرها d (بالأمتار).${figRect}`,"n",50,null,`${M("d² = 40² + 30² = 1600 + 900 = 2500")} ← ${M("d = 50")} م`],
+[3,"فيثاغورس",`ادّعت رنا أن حبلًا طوله 55 م يكفي لمدّه على القطر مع ترك 2 م إضافيين عند كل طرف. هل ادعاؤها صحيح؟`,"c",0,["نعم، نحتاج 54 م فقط","لا، نحتاج 56 م","لا، نحتاج 58 م"],`${M("50 + 2 + 2 = 54 ≤ 55")} ← يكفي.`],
+[1,"الإحصاء",`<table class="t"><tr><th>عدد الكتب</th><th>عدد التلاميذ</th></tr><tr><td>0</td><td>1</td></tr><tr><td>1</td><td>4</td></tr><tr><td>2</td><td>3</td></tr><tr><td>3</td><td>2</td></tr></table>كم تلميذًا قرأ كتابين؟`,"n",3,null,`من الجدول: 3 تلاميذ.`],
+[2,"الإحصاء",`احسب المتوسط الحسابي لعدد الكتب (الجدول السابق).`,"n",1.6,null,`المجموع ${M("0·1 + 1·4 + 2·3 + 3·2 = 16")}، عدد التلاميذ 10 ← ${M("16 ÷ 10 = 1.6")}`],
+[1,"الإحصاء",`ما الوسيط لعدد الكتب؟`,"n",1.5,null,`الترتيب: 0,1,1,1,1,2,2,2,3,3. القيمتان الوسطيتان 1 و 2 ← ${M("1.5")}`],
+[1,"الإحصاء",`ما المنوال لعدد الكتب؟`,"n",1,null,`القيمة 1 تكررت 4 مرات (الأكثر).`],
+[3,"النسبة المئوية",`شارك 300 شخص في استطلاع، وأيّد الاقتراح 52% منهم. (بدون حساب) أيّد الاقتراح:`,"c",1,["أقل من ربعهم","أكثر بقليل من نصفهم","52 شخصًا","لا يمكن المعرفة"],`52% أكثر بقليل من 50% (النصف).`],
+[5,"النسبة المئوية",`ثمن دراجة 400 ₪. يعرض الرسم ما ادّخره علي في أربعة أشهر.${figBars}ما النسبة المئوية التي ادّخرها في أيلول وتشرين أول معًا من ثمن الدراجة؟ (اكتب العدد بدون %)`,"n",35,null,`${M("80 + 60 = 140")} ← ${M("140 ÷ 400 × 100 = 35%")}`],
+[5,"النسبة المئوية",`ما النسبة المئوية التي ادّخرها خلال الأشهر الأربعة؟`,"n",70,null,`${M("80 + 60 + 100 + 40 = 280")} ← ${M("280 ÷ 400 × 100 = 70%")}`],
+[2,"الدائرة",`دائرة نصف قطرها 5 سم. احسب مساحتها بدلالة π (اكتب المعامل فقط).${figCirc}`,"n",25,null,`${M("S = π · 5² = 25π")} سم²`],
+[2,"الدائرة",`قال أحمد: «إذا ضاعفنا نصف القطر، يتضاعف المحيط مرتين». هل توافق؟`,"c",0,["نعم: من 10π إلى 20π","لا: يصبح 4 أضعاف","لا: لا يتغير"],`${M("P = 2π·5 = 10π")} و ${M("P = 2π·10 = 20π")} — ضعف. (المساحة هي التي تصبح 4 أضعاف.)`],
+[2,"مقياس الرسم",`طول نملة في الواقع 0.8 سم، وطولها في صورة مكبّرة 4 سم. ما مقياس الرسم؟`,"c",2,["1 : 5","0.8 : 1","5 : 1","4 : 1"],`${M("4 : 0.8 = 40 : 8 = 5 : 1")} (تكبير 5 مرات)`],
+[2,"الرسم البياني",`حوض فيه 30 م³ ماء، يُفرَّغ بمعدل 5 م³ في الدقيقة.${figGraph}كم م³ بقي بعد نصف دقيقة؟`,"n",27.5,null,`في نصف دقيقة يخرج ${M("2.5")} م³ ← ${M("30 − 2.5 = 27.5")}`],
+[2,"الرسم البياني",`كم م³ بقي بعد 4 دقائق ونصف؟`,"n",7.5,null,`${M("5 × 4.5 = 22.5")} ← ${M("30 − 22.5 = 7.5")}`],
+[4,"الأسطوانة",`أسطوانة: r = 4 سم، h = 10 سم. احسب حجمها بدلالة π (المعامل فقط).${figCyl}`,"n",160,null,`${M("V = π · 4² · 10 = 160π")} سم³`],
+[4,"الأسطوانة",`احسب مساحة غلاف الأسطوانة بدلالة π (المعامل فقط).`,"n",80,null,`${M("2π · 4 · 10 = 80π")} سم²`],
+[4,"الكسور",`رتّب من الأصغر إلى الأكبر: ${F(3,4)}، 0.7، ${F(5,7)}`,"c",1,[`${F(3,4)} &lt; 0.7 &lt; ${F(5,7)}`,`0.7 &lt; ${F(5,7)} &lt; ${F(3,4)}`,`${F(5,7)} &lt; 0.7 &lt; ${F(3,4)}`],`${F(5,7)} ≈ 0.714 و ${F(3,4)} = 0.75 ← ${M("0.7 < 0.714 < 0.75")}`],
+[4,"الكسور",`قال وليد: «${F(5,9)} أكبر من ${F(3,4)} لأن 5 أكبر من 3». هل هو محق؟`,"c",1,["نعم","لا: ${F(5,9)} أقل من النصف و ${F(3,4)} أكبر من النصف","لا: الكسران متساويان"].map(s=>s.replace('${F(5,9)}',F(5,9)).replace('${F(3,4)}',F(3,4))),`بمقام مشترك 36: ${F(20,36)} و ${F(27,36)} ← ${F(3,4)} أكبر. البسط وحده لا يكفي للمقارنة.`],
+[4,"المحيط",`مستطيل ضلعاه ${M("4x")} و ${M("2x")}، وفوقه مثلث متساوي الساقين ساقاه ${M("3x")} وقاعدته ضلع المستطيل. ما النسبة بين محيط المستطيل ومحيط المثلث؟${figHouse}`,"c",2,["5 : 6","1 : 1","6 : 5","2 : 1"],`المستطيل ${M("4x+2x+4x+2x = 12x")}، المثلث ${M("3x+3x+4x = 10x")} ← ${M("12 : 10 = 6 : 5")}`],
+[1,"الاحتمال",`في صندوق 20 بطاقة عليها الأعداد 1 إلى 20. كم بطاقة تحمل عددًا من مضاعفات 4؟`,"n",5,null,`4، 8، 12، 16، 20 ← 5 بطاقات`],
+[2,"الاحتمال",`ما احتمال سحب بطاقة تحمل عددًا من مضاعفات 4؟`,"c",1,[F(1,5),F(1,4),F(4,20),F(5,12)],`${F(5,20)} = ${F(1,4)}`]
+];
+/* 30 scored items: combine the ten 1-mark-ish items fairly — each question counts 1 point */
+const total=Q.length;
+document.querySelector('.meta span:nth-child(3)').textContent=`15 موضوعًا · ${total} سؤال تدريب`;
+const box=document.getElementById('qs');
+box.innerHTML=Q.map((q,i)=>{const [pts,tp,txt,type,ans,opts,sol]=q;
+const body=type==='c'?`<div class="opts" role="radiogroup">${opts.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> <span>${o}</span></label>`).join('')}</div>`:`<div class="row"><label>الإجابة: <input class="n" id="in${i}" inputmode="decimal" autocomplete="off"></label></div>`;
+return `<article class="card q" id="q${i}"><div class="qh"><span>تمرين ${i+1} · ${tp}</span></div><div>${txt}</div>${body}<div class="row"><button data-i="${i}">تحقّق</button><span class="fb" id="fb${i}" aria-live="polite"></span></div><details class="sol"><summary>الحل</summary>${sol}</details></article>`}).join('');
+const done={};
+const norm=s=>s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,]/g,'.').replace(/[−–]/g,'-').replace(/[^\d.\-]/g,'');
+function upd(){const n=Object.values(done).filter(Boolean).length;document.getElementById('sc').textContent=`النتيجة: ${n} / ${total}`;document.getElementById('sb').style.width=(n/total*100)+'%';try{localStorage.setItem('rev8',JSON.stringify(done))}catch(e){}}
+function check(i){const q=Q[i];let v=null,ok=false;
+if(q[3]==='c'){const r=document.querySelector(`input[name=q${i}]:checked`);if(!r)return msg(i,null);v=+r.value;ok=v===q[4]}
+else{const s=norm(document.getElementById('in'+i).value);if(s==='')return msg(i,null);ok=Math.abs(parseFloat(s)-q[4])<1e-9}
+done[i]=ok;msg(i,ok);upd()}
+function msg(i,ok){const f=document.getElementById('fb'+i),c=document.getElementById('q'+i);c.classList.remove('ok','no');
+if(ok===null){f.className='fb no';f.textContent='اكتب إجابة أو اختر خيارًا أولًا';return}
+f.className='fb '+(ok?'ok':'no');f.textContent=ok?'✔ إجابة صحيحة، أحسنت!':'✘ ليست صحيحة بعد — راجع البطاقة المناسبة وحاول ثانية';c.classList.add(ok?'ok':'no')}
+box.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)check(+b.dataset.i)});
+box.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input.n'))check(+e.target.id.slice(2))});
+document.getElementById('reset').addEventListener('click',()=>{for(const k in done)delete done[k];box.querySelectorAll('input.n').forEach(x=>x.value='');box.querySelectorAll('input[type=radio]').forEach(x=>x.checked=false);box.querySelectorAll('.fb').forEach(x=>x.textContent='');box.querySelectorAll('.q').forEach(x=>x.classList.remove('ok','no'));upd()});
+upd();
+}
+</script>
+</body>
+</html>
