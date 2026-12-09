@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مراجعة سكراتش – تعلّم ذاتي</title>
+<meta name="claude:search" content="صفحة تعلّم ذاتي لمراجعة برمجة سكراتش للصفين السابع والثامن قبل الامتحان. تختار الطالبة صفها، تقرأ شرحاً مختصراً لكل مفهوم مع أمثلة على شكل لبنات سكراتش ملونة، ثم تحل أسئلة اختيار من متعدد تصحَّح فوراً مع شرح وعداد نقاط. تشبه كراسة تمارين تفاعلية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, clear workbook for 12–14 year old girls revising alone.
+   IDEA: a Scratch workbook — the real block colours are the page's palette.
+   PICTURE: actual Scratch-style scripts drawn as blocks inside every lesson and question.
+   COLOUR and TYPE: white ground, Scratch purple lead, block colours as accents; Cairo.
+   LAYOUT: sticky grade tabs, lesson cards in a column, quiz below with live score. */
+:root{color-scheme:light dark;--bg:light-dark(#f7f6ff,#16141f);--card:light-dark(#fff,#221f2e);--ink:light-dark(#22203a,#eeecf8);--mute:light-dark(#615d7a,#aaa5c2);--line:light-dark(#e3e0f2,#36324a);--lead:#855cd6;--ok:#2e9e5b;--bad:#d64545;
+--mo:#4c97ff;--lo:#9966ff;--so:#cf63cf;--ev:#e6a800;--ct:#ffab19;--se:#5cb1d6;--op:#59c059;--va:#ff8c1a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Cairo,Tahoma,sans-serif;overflow-x:clip}
+.wrap{max-width:900px;margin:0 auto;padding:0 max(4vw,14px)}
+h1,h2,h3{line-height:1.25;text-wrap:balance;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--lead);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--lead);color:#fff;padding:28px 0 22px}
+.top h1{font-size:clamp(28px,5vw,42px);font-weight:800}
+.top p{margin:6px 0 0;opacity:.92;max-width:60ch}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:8px;padding-block:10px;flex-wrap:wrap}
+.tab{min-height:44px;padding:6px 20px;border-radius:22px;border:2px solid var(--lead);background:transparent;color:var(--ink);font-weight:600}
+.tab[aria-selected=true]{background:var(--lead);color:#fff}
+.score{margin-inline-start:auto;align-self:center;font-weight:600;color:var(--mute);font-size:15px}
+</style>
+<header class="top"><div class="wrap">
+<h1>مراجعة سكراتش – تعلّم ذاتي</h1>
+<p>اختاري صفّك، اقرئي شرح كل وحدة وانظري إلى الأمثلة، ثم حُلّي الأسئلة. كل سؤال يُصحَّح فوراً ويشرح لك الجواب.</p>
+</div></header>
+<nav class="tabs"><div class="wrap" role="tablist">
+<button class="tab" role="tab" id="t7" aria-selected="true">الصف السابع</button>
+<button class="tab" role="tab" id="t8" aria-selected="false">الصف الثامن</button>
+<span class="score" id="score"></span>
+</div></nav>
+
+<style>
+.sec{padding:26px 0 8px}
+.sec>h2{font-size:26px;margin-bottom:4px}
+.sec>.sub{color:var(--mute);margin:0 0 16px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.links a{color:var(--lead);font-weight:600;font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:16px;padding:4px 12px;background:var(--card)}
+.unit{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px}
+.unit h3{font-size:20px;display:flex;align-items:center;gap:10px}
+.dot{width:14px;height:14px;border-radius:4px;flex:none}
+.unit p{margin:8px 0}
+.unit ul{margin:6px 0;padding-inline-start:20px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:8px}
+@media(max-width:640px){.pair{grid-template-columns:minmax(0,1fr)}}
+.try{background:light-dark(#fff7e6,#2e2716);border-radius:10px;padding:10px 14px;font-size:15px}
+.try b{color:light-dark(#9a6500,#ffc95c)}
+.cap{font-size:13px;color:var(--mute);margin-top:4px}
+/* Scratch-like blocks */
+.script{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px;background:light-dark(#f1f0f8,#191724);border-radius:10px;max-width:100%}
+.b{color:#fff;font-weight:600;font-size:14px;padding:6px 12px;border-radius:6px;line-height:1.5;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+.b.hat{border-radius:18px 18px 6px 6px;padding-top:10px}
+.b .n{background:#fff;color:#333;border-radius:10px;padding:0 8px;margin:0 3px;font-weight:600}
+.b .h{background:rgba(0,0,0,.18);border-radius:4px;padding:0 6px;margin:0 3px}
+.cblk{border-radius:6px;overflow:hidden}
+.cblk>.b{border-radius:6px 6px 0 0}
+.cin{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:3px 14px 3px 0;border-inline-start:14px solid}
+.cend{height:12px;border-radius:0 0 6px 6px}
+.mo{background:var(--mo)}.lo{background:var(--lo)}.so{background:var(--so)}.ev{background:var(--ev)}.ct{background:var(--ct)}.se{background:var(--se)}.op{background:var(--op)}.va{background:var(--va)}
+</style>
+<main class="wrap">
+<section class="sec" id="lessons"></section>
+
+<style>
+.quiz h2{font-size:26px;margin:18px 0 4px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.q .qt{font-weight:600;margin:0 0 8px}
+.q .num{display:inline-block;background:var(--lead);color:#fff;border-radius:8px;padding:0 9px;margin-inline-end:6px;font-size:14px}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opt{min-height:44px;text-align:start;padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--lead)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);background:light-dark(#e7f6ed,#173324)}
+.opt.wrong{border-color:var(--bad);background:light-dark(#fdeaea,#3a1b1b)}
+.fb{margin-top:10px;padding:10px 14px;border-radius:10px;font-size:15px;display:none}
+.fb.show{display:block}
+.fb.okk{background:light-dark(#e7f6ed,#173324)}.fb.no{background:light-dark(#fdeaea,#3a1b1b)}
+.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0 16px}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .4s}
+.end{background:var(--card);border:2px solid var(--lead);border-radius:14px;padding:18px;text-align:center;margin:10px 0 30px}
+.end strong{font-size:34px;display:block;color:var(--lead)}
+.reset{min-height:44px;padding:6px 22px;border-radius:22px;border:0;background:var(--lead);color:#fff;font-weight:600;margin-top:8px}
+</style>
+<section class="quiz" id="quiz"></section>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:18px 0 28px;color:var(--mute);font-size:14px;text-align:center}
+</style>
+<footer><div class="wrap">© جواد النشاشيبي – مجاني للاستخدام التعليمي، غير مخصص للبيع (CC BY-NC 4.0)</div></footer>
+
+<script>
+{
+const N=v=>`<span class="n">${v}</span>`, H=v=>`<span class="h">${v}</span>`;
+// script item: [cat, text] | [cat, text, kids] ; first item hat if cat==='ev'
+const draw=(items,top=true)=>items.map((it,i)=>{
+  const [c,t,k]=it;
+  if(k) return `<div class="cblk"><div class="b ${c}">${t}</div><div class="cin" style="border-color:var(--${c})">${draw(k,false)}</div><div class="cend ${c}"></div></div>`;
+  return `<div class="b ${c}${top&&i===0&&c==='ev'?' hat':''}">${t}</div>`;
+}).join('');
+const S=items=>`<div class="script">${draw(items)}</div>`;
+const flag=['ev','عند النقر على العلم الأخضر'];
+
+const DATA={
+7:{title:'مراجعة الصف السابع',sub:'الواجهة، الأحداث، الحركة، المظاهر، الصوت، التكرار',
+units:[
+{id:'u71',c:'lo',h:'واجهة سكراتش',p:`<p>تتكوّن شاشة سكراتش من أربعة أجزاء رئيسية:</p><ul><li><b>المنصّة</b>: المكان الذي يظهر فيه المشروع وهو يعمل.</li><li><b>الكائنات</b>: الشخصيات والأشياء التي نبرمجها (مثل القطة).</li><li><b>الخلفيات</b>: صورة خلف المنصّة، ولها برمجتها أيضاً.</li><li><b>منطقة البرمجة</b>: نسحب إليها اللبنات من فئات الأوامر.</li></ul><p>كل فئة أوامر لها لون: الحركة أزرق، المظاهر بنفسجي، الصوت وردي، الأحداث أصفر، التحكم برتقالي.</p>`,
+ex:S([['mo','الحركة'],['lo','المظاهر'],['so','الصوت'],['ev','الأحداث'],['ct','التحكم']]),cap:'ألوان الفئات كما تظهر في سكراتش',
+tr:'افتحي مشروعاً جديداً وسمّي كل جزء من أجزاء الشاشة بصوت عالٍ.'},
+{id:'u72',c:'ev',h:'الأحداث – متى يبدأ البرنامج؟',p:`<p>كل برنامج يبدأ بلبنة حدث (شكلها مقوّس من الأعلى). أشهرها:</p><ul><li>عند النقر على العلم الأخضر.</li><li>عند الضغط على مفتاح معيّن.</li><li>عند النقر على هذا الكائن.</li></ul><p>اللبنات تحت الحدث تُنفَّذ بالترتيب من الأعلى إلى الأسفل.</p>`,
+ex:S([['ev',`عند الضغط على مفتاح ${H('المسافة')}`],['lo',`قُل ${N('مرحباً')} لمدة ${N(2)} ثانية`]]),cap:'تقول القطة "مرحباً" كلما ضُغطت المسافة',
+tr:'اجعلي الكائن يقول اسمك عند النقر عليه.'},
+{id:'u73',c:'mo',h:'الحركة والإحداثيات',p:`<p>المنصّة شبكة إحداثيات: مركزها النقطة (0،0).</p><ul><li><b>x</b> أفقي: من ‎-240 (أقصى اليسار) إلى 240 (أقصى اليمين).</li><li><b>y</b> عمودي: من ‎-180 (الأسفل) إلى 180 (الأعلى).</li></ul><p>أوامر مهمة: تحرّك ... خطوة، انتقل إلى x و y، انزلق إلى، غيّر x بمقدار، استدر ... درجة، اتجه نحو.</p>`,
+ex:S([flag,['mo',`انتقل إلى x: ${N(0)} y: ${N(0)}`],['mo',`انزلق خلال ${N(1)} ثانية إلى x: ${N(200)} y: ${N(0)}`]]),cap:'تبدأ من المركز ثم تنزلق إلى اليمين',
+tr:'اجعلي الكائن يتنقّل بين زوايا المنصّة الأربع بأمر "انزلق".'},
+{id:'u74',c:'lo',h:'المظاهر',p:`<ul><li><b>قُل / فكّر</b>: فقاعة كلام أو تفكير. مع "لمدة ... ثانية" ينتظر البرنامج حتى تختفي الفقاعة.</li><li><b>التبديل إلى الزي التالي</b>: يغيّر شكل الكائن، ومع التكرار يبدو كأنه يمشي.</li><li><b>التبديل إلى الخلفية</b>: يغيّر المشهد.</li><li><b>غيّر الحجم</b>، <b>أظهر</b>، <b>اختفِ</b>.</li></ul>`,
+ex:S([flag,['ct',`كرّر ${N(10)}`,[['lo','التبديل إلى الزي التالي'],['ct',`انتظر ${N(0.2)} ثانية`]]]]),cap:'تبديل الأزياء مع انتظار = حركة مشي',
+tr:'احذفي لبنة الانتظار ولاحظي الفرق. لماذا نحتاجها؟'},
+{id:'u75',c:'so',h:'الصوت',p:`<p><b>شغّل الصوت حتى النهاية</b> ينتظر انتهاء الصوت قبل الأمر التالي، أما <b>ابدأ الصوت</b> فيشغّله ويكمل البرنامج فوراً. يمكن تسجيل صوتك أو اختيار صوت من المكتبة.</p>`,
+ex:S([['ev','عند النقر على هذا الكائن'],['so',`شغّل الصوت ${H('مواء')} حتى النهاية`]]),cap:'تموء القطة عند النقر عليها',
+tr:'سجّلي جملة بصوتك واجعلي الكائن يشغّلها عند بدء المشروع.'},
+{id:'u76',c:'ct',h:'التكرار',p:`<ul><li><b>كرّر عدداً محدداً</b>: ينفّذ الأوامر داخله عدداً معروفاً من المرات.</li><li><b>كرّر باستمرار</b>: لا يتوقف إلا عند إيقاف المشروع.</li></ul><p>التكرار يختصر البرنامج: بدل كتابة الأمر 10 مرات نضعه داخل "كرّر 10".</p>`,
+ex:S([flag,['ct',`كرّر ${N(4)}`,[['mo',`تحرّك ${N(100)} خطوة`],['mo',`استدر ${N(90)} درجة`]]]]),cap:'يرسم مساره مربعاً: 4 أضلاع × 90 درجة',
+tr:'كيف تعدّلين البرنامج ليصبح المسار مثلثاً؟ (تلميح: 3 × ؟ = 360)'}
+],
+qs:[
+{q:'ما مجال قيم x على منصّة سكراتش؟',o:['من ‎-180 إلى 180','من ‎-240 إلى 240','من 0 إلى 480','من ‎-100 إلى 100'],a:1,e:'x أفقي، من ‎-240 في أقصى اليسار إلى 240 في أقصى اليمين.'},
+{q:'ما إحداثيات مركز المنصّة؟',o:['(240، 180)','(0، 0)','(100، 100)','(‎-240، ‎-180)'],a:1,e:'المركز هو (0،0) حيث يتقاطع المحوران.'},
+{q:'كم خطوة يتحرك الكائن في المجموع؟',s:S([flag,['ct',`كرّر ${N(10)}`,[['mo',`تحرّك ${N(10)} خطوة`]]]]),o:['10','20','100','1000'],a:2,e:'10 تكرارات × 10 خطوات = 100 خطوة.'},
+{q:'بعد تنفيذ البرنامج، ما قيمة x للكائن؟',s:S([flag,['mo',`انتقل إلى x: ${N(0)} y: ${N(0)}`],['mo',`غيّر x بمقدار ${N(50)}`],['mo',`غيّر x بمقدار ${N(-20)}`]]),o:['50','70','30','‎-20'],a:2,e:'0 + 50 − 20 = 30.'},
+{q:'ماذا يحدث للكائن في هذا البرنامج؟',s:S([flag,['ct',`كرّر ${N(24)}`,[['mo',`استدر ${N(15)} درجة`]]]]),o:['يدور نصف دورة','يدور دورة كاملة','يدور دورتين','لا يتحرك'],a:1,e:'24 × 15 = 360 درجة، أي دورة كاملة.'},
+{q:'ما الفرق بين "قُل مرحباً لمدة 2 ثانية" و "قُل مرحباً"؟',o:['لا فرق بينهما','الأولى تُخفي الفقاعة بعد ثانيتين وتنتظر قبل الأمر التالي','الثانية تختفي بعد ثانيتين','الأولى تشغّل صوتاً'],a:1,e:'"لمدة ... ثانية" تُظهر الفقاعة ثم تخفيها، والبرنامج ينتظر انتهاءها.'},
+{q:'لماذا نضع "انتظر 0.2 ثانية" مع "التبديل إلى الزي التالي" داخل التكرار؟',o:['لكي يتوقف البرنامج','لكي نرى الحركة؛ بدونه يتبدّل الزي بسرعة لا تراها العين','لكي يكبر الكائن','لكي يتغيّر الصوت'],a:1,e:'الانتظار يبطئ تبديل الأزياء فيبدو الكائن كأنه يمشي.'},
+{q:'إلى أي فئة تنتمي لبنة "التبديل إلى الخلفية"؟',o:['الحركة','الصوت','المظاهر','الأحداث'],a:2,e:'تغيير الأزياء والخلفيات من فئة المظاهر (البنفسجية).'},
+{q:'متى يتوقف "كرّر باستمرار"؟',o:['بعد 10 مرات','بعد دقيقة','عند الضغط على زر الإيقاف الأحمر','عند انتهاء الصوت'],a:2,e:'كرّر باستمرار لا يتوقف وحده، بل عند إيقاف المشروع.'},
+{q:'كم ضلعاً يرسم مسار هذا الكائن؟',s:S([flag,['ct',`كرّر ${N(3)}`,[['mo',`تحرّك ${N(100)} خطوة`],['mo',`استدر ${N(120)} درجة`]]]]),o:['مثلث (3 أضلاع)','مربع (4 أضلاع)','خماسي','دائرة'],a:0,e:'3 تكرارات × 120 درجة = 360: مثلث متساوي الأضلاع.'},
+{q:'كائن عند y = ‎-180. أين يقع؟',o:['في أعلى المنصّة','في أسفل المنصّة','في يمين المنصّة','في المركز'],a:1,e:'y عمودي، و ‎-180 هي الحافة السفلى.'},
+{q:'أي لبنة تشغّل الصوت وتكمل البرنامج فوراً دون انتظار؟',o:['شغّل الصوت حتى النهاية','ابدأ الصوت','أوقف كل الأصوات','غيّر مستوى الصوت'],a:1,e:'"ابدأ الصوت" لا تنتظر، أما "حتى النهاية" فتنتظر انتهاء الصوت.'}
+]},
+8:{title:'مراجعة الصف الثامن',sub:'المتغيرات، الشروط، الاستشعار، العمليات، البث، التكرار المشروط',
+units:[
+{id:'u81',c:'va',h:'المتغيرات',p:`<p>المتغير صندوق له اسم يحفظ قيمة تتغيّر أثناء البرنامج، مثل <b>النقاط</b> أو <b>الوقت</b>.</p><ul><li><b>اجعل المتغير = </b>: يضع قيمة جديدة (نستخدمها في البداية للتصفير).</li><li><b>غيّر المتغير بمقدار</b>: يضيف إلى القيمة الحالية (أو يطرح إن كان العدد سالباً).</li></ul><p>عند الإنشاء نختار: لجميع الكائنات، أو لهذا الكائن فقط.</p>`,
+ex:S([flag,['va',`اجعل ${H('النقاط')} = ${N(0)}`],['va',`غيّر ${H('النقاط')} بمقدار ${N(1)}`]]),cap:'تصفير النقاط في البداية ثم زيادتها',
+tr:'أنشئي متغير "الوقت" يبدأ من 30 وينقص 1 كل ثانية.'},
+{id:'u82',c:'ct',h:'الشروط',p:`<ul><li><b>إذا ... فإن</b>: ينفّذ الأوامر داخله فقط إذا كان الشرط صحيحاً.</li><li><b>إذا ... فإن ... وإلا</b>: جزء للشرط الصحيح وجزء آخر للخطأ.</li></ul><p>لبنات الشرط شكلها <b>سداسي</b>، وقيمتها إما صحيح أو خطأ. نضع الشرط عادة داخل "كرّر باستمرار" ليُفحص طوال الوقت.</p>`,
+ex:S([flag,['ct','كرّر باستمرار',[['ct',`إذا ${H('مفتاح السهم الأيمن مضغوط؟')} فإن`,[['mo',`غيّر x بمقدار ${N(10)}`]]]]]]),cap:'تحريك الكائن بالسهم الأيمن',
+tr:'أكملي البرنامج ليتحرك الكائن بالأسهم الأربعة.'},
+{id:'u83',c:'se',h:'الاستشعار',p:`<ul><li><b>يلمس ...؟</b>: هل يلمس الكائن كائناً آخر أو حافة المنصّة؟</li><li><b>يلمس اللون ...؟</b></li><li><b>مفتاح ... مضغوط؟</b></li><li><b>اسأل ... وانتظر</b>: تُحفظ إجابة المستخدم في لبنة <b>الإجابة</b>.</li></ul>`,
+ex:S([flag,['se',`اسأل ${N('ما اسمك؟')} وانتظر`],['lo',`قُل ${H('الإجابة')} لمدة ${N(2)} ثانية`]]),cap:'الكائن يردّد الاسم الذي كتبه المستخدم',
+tr:'اجعلي الكائن يسأل "كم 5 × 6؟" ويقول "أحسنت" إذا كانت الإجابة 30.'},
+{id:'u84',c:'op',h:'العمليات',p:`<ul><li>الحساب: + − × ÷</li><li><b>اختر عشوائياً من ... إلى ...</b></li><li>المقارنة: &gt; ، &lt; ، =</li><li>المنطق: <b>و</b> (صحيح فقط إذا كان الشرطان صحيحين)، <b>أو</b> (صحيح إذا كان أحدهما صحيحاً)، <b>ليس</b> (تعكس النتيجة).</li></ul>`,
+ex:S([['ev','عند النقر على هذا الكائن'],['mo',`انتقل إلى x: ${H('اختر عشوائياً من -200 إلى 200')} y: ${N(0)}`]]),cap:'الكائن يقفز إلى مكان عشوائي على المحور الأفقي',
+tr:'اصنعي "حجر نرد" يقول عدداً عشوائياً من 1 إلى 6.'},
+{id:'u85',c:'ev',h:'البث والرسائل',p:`<p><b>بثّ رسالة</b> يرسل إشارة لجميع الكائنات والخلفية، وكل من لديه <b>عند استلام الرسالة</b> يبدأ تنفيذ أوامره. هكذا تتواصل الكائنات: مثلاً عند انتهاء الوقت يبثّ الكائن "انتهت اللعبة" فتتغيّر الخلفية.</p>`,
+ex:S([['ev',`عند استلام ${H('انتهت اللعبة')}`],['lo',`التبديل إلى الخلفية ${H('النهاية')}`]]),cap:'الخلفية تتغيّر عند استلام الرسالة',
+tr:'اجعلي كائناً يبثّ "ابدأ" فيبدأ كائن آخر بالرقص.'},
+{id:'u86',c:'ct',h:'التكرار المشروط والانتظار',p:`<ul><li><b>كرّر حتى ...</b>: يكرّر إلى أن يصبح الشرط صحيحاً ثم يتوقف.</li><li><b>انتظر حتى ...</b>: يوقف البرنامج حتى يتحقق الشرط.</li><li><b>أوقف الكل</b>: ينهي المشروع.</li></ul>`,
+ex:S([flag,['va',`اجعل ${H('الوقت')} = ${N(30)}`],['ct',`كرّر حتى ${H('الوقت = 0')}`,[['ct',`انتظر ${N(1)} ثانية`],['va',`غيّر ${H('الوقت')} بمقدار ${N(-1)}`]]],['ev',`بثّ ${H('انتهت اللعبة')}`]]),cap:'عدّاد تنازلي من 30 ثم رسالة النهاية',
+tr:'غيّري البرنامج ليبدأ العد من 10 فقط وجرّبيه.'}
+],
+qs:[
+{q:'ما قيمة النقاط في نهاية البرنامج؟',s:S([flag,['va',`اجعل ${H('النقاط')} = ${N(0)}`],['ct',`كرّر ${N(3)}`,[['va',`غيّر ${H('النقاط')} بمقدار ${N(2)}`]]]]),o:['2','3','5','6'],a:3,e:'تبدأ من 0 وتزيد 2 ثلاث مرات: 0 + 2 + 2 + 2 = 6.'},
+{q:'إذا كانت x = 50، ماذا يقول الكائن؟',s:S([['ct',`إذا ${H('x > 100')} فإن`,[['lo',`قُل ${N('يمين')}`]]],['ct','وإلا',[['lo',`قُل ${N('يسار')}`]]]]),o:['يمين','يسار','لا يقول شيئاً','يمين ثم يسار'],a:1,e:'50 ليست أكبر من 100، فالشرط خطأ ويُنفَّذ جزء "وإلا".'},
+{q:'ما ناتج الشرط: (5 > 3) و (2 > 4)؟',o:['صحيح','خطأ'],a:1,e:'"و" تحتاج الشرطين صحيحين. 2 > 4 خطأ، فالنتيجة خطأ.'},
+{q:'ما ناتج الشرط: (5 > 3) أو (2 > 4)؟',o:['صحيح','خطأ'],a:0,e:'"أو" يكفيها شرط واحد صحيح، و 5 > 3 صحيح.'},
+{q:'ماذا يمكن أن تُعطي "اختر عشوائياً من 1 إلى 6"؟',o:['دائماً 6','أي عدد صحيح من 1 إلى 6','أي عدد من 0 إلى 10','1 أو 6 فقط'],a:1,e:'تختار عدداً عشوائياً بين الحدّين بما فيهما.'},
+{q:'أين تُحفظ إجابة المستخدم بعد "اسأل وانتظر"؟',o:['في متغير النقاط','في لبنة "الإجابة"','في الخلفية','لا تُحفظ'],a:1,e:'لبنة "الإجابة" الزرقاء الفاتحة في فئة الاستشعار تحفظ آخر ما كتبه المستخدم.'},
+{q:'أي لبنة نستخدمها لنعرف إن اصطدمت الشخصية بالهدف؟',o:['يلمس ...؟','غيّر x بمقدار','بثّ رسالة','انتظر 1 ثانية'],a:0,e:'"يلمس ...؟" من فئة الاستشعار تفحص التلامس.'},
+{q:'لماذا نضع "إذا" داخل "كرّر باستمرار"؟',o:['لتسريع الكائن','ليُفحص الشرط طوال الوقت وليس مرة واحدة فقط','لإيقاف البرنامج','لا داعي لذلك'],a:1,e:'بدون التكرار يُفحص الشرط مرة واحدة عند البدء فقط.'},
+{q:'ما وظيفة "بثّ رسالة"؟',o:['تشغيل صوت','إرسال إشارة تجعل الكائنات الأخرى تبدأ أوامرها','حذف كائن','تغيير لون الكائن'],a:1,e:'البث وسيلة تواصل؛ كل من لديه "عند استلام" هذه الرسالة يبدأ التنفيذ.'},
+{q:'كم مرة تنفّذ الحلقة؟',s:S([flag,['va',`اجعل ${H('الوقت')} = ${N(5)}`],['ct',`كرّر حتى ${H('الوقت = 0')}`,[['va',`غيّر ${H('الوقت')} بمقدار ${N(-1)}`]]]]),o:['4','5','6','لا تتوقف'],a:1,e:'5 ← 4 ← 3 ← 2 ← 1 ← 0: خمس مرات ثم يصبح الشرط صحيحاً فتتوقف.'},
+{q:'ما شكل لبنات الشرط (صحيح/خطأ) في سكراتش؟',o:['دائري','سداسي','مستطيل بمقبض','مقوّس من الأعلى'],a:1,e:'لبنات الشرط سداسية، واللبنات التي تعطي قيمة (عدد أو نص) دائرية.'},
+{q:'لماذا نكتب "اجعل النقاط = 0" في بداية البرنامج؟',o:['لكي تبدأ كل لعبة جديدة من الصفر','لكي يتحرك الكائن','لإظهار المتغير','لا فائدة منها'],a:0,e:'بدون التصفير تبقى نقاط اللعبة السابقة وتُضاف إليها.'}
+]}
+};
+
+const KEY='scratch-review-v1';
+let st={g:'7',ans:{7:{},8:{}}};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.ans)st=s}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+
+const L=document.getElementById('lessons'),Q=document.getElementById('quiz'),SC=document.getElementById('score');
+
+function render(){
+  const g=st.g,d=DATA[g];
+  document.getElementById('t7').setAttribute('aria-selected',g==='7');
+  document.getElementById('t8').setAttribute('aria-selected',g==='8');
+  L.innerHTML=`<h2>${d.title}</h2><p class="sub">${d.sub}</p>
+  <div class="links">${d.units.map(u=>`<a href="#${u.id}">${u.h}</a>`).join('')}<a href="#qz">الأسئلة</a></div>
+  ${d.units.map(u=>`<article class="unit" id="${u.id}"><h3><span class="dot ${u.c}"></span>${u.h}</h3>
+   <div class="pair"><div>${u.p}</div><div>${u.ex}<div class="cap">${u.cap}</div></div></div>
+   <div class="try" style="margin-top:12px"><b>جرّبي بنفسك:</b> ${u.tr}</div></article>`).join('')}`;
+  Q.innerHTML=`<h2 id="qz">اختبري نفسك</h2><p class="sub" style="color:var(--mute);margin:0">اختاري الإجابة، وسيظهر التصحيح فوراً.</p>
+  <div class="bar"><i id="bar"></i></div>
+  ${d.qs.map((q,i)=>`<div class="q" data-i="${i}"><p class="qt"><span class="num">${i+1}</span>${q.q}</p>${q.s||''}
+   <div class="opts">${q.o.map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join('')}</div><div class="fb"></div></div>`).join('')}
+  <div class="end" id="end"></div>`;
+  for(const [i,j] of Object.entries(st.ans[g])) mark(+i,j);
+  upd();
+}
+function mark(i,j){
+  const q=DATA[st.g].qs[i],box=Q.querySelector(`.q[data-i="${i}"]`);
+  box.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;if(k===q.a)b.classList.add('right');else if(k===j)b.classList.add('wrong')});
+  const fb=box.querySelector('.fb');fb.className='fb show '+(j===q.a?'okk':'no');
+  fb.textContent=(j===q.a?'إجابة صحيحة! ':'ليست صحيحة. ')+q.e;
+}
+function upd(){
+  const g=st.g,qs=DATA[g].qs,a=st.ans[g],done=Object.keys(a).length,ok=Object.entries(a).filter(([i,j])=>qs[i].a===j).length;
+  SC.textContent=`${ok} صحيحة من ${done} • ${qs.length} سؤالاً`;
+  document.getElementById('bar').style.width=(done/qs.length*100)+'%';
+  const E=document.getElementById('end');
+  if(done===qs.length){
+    const pct=Math.round(ok/qs.length*100);
+    E.innerHTML=`<strong>${ok} / ${qs.length}</strong>${pct>=85?'ممتاز! أنتِ جاهزة للامتحان.':pct>=60?'جيد. راجعي الوحدات التي أخطأتِ في أسئلتها ثم أعيدي المحاولة.':'اقرئي الشرح مرة أخرى وجرّبي الأمثلة في سكراتش، ثم أعيدي المحاولة.'}<br><button class="reset" id="rs">أعيدي الأسئلة</button>`;
+    E.style.display='block';
+  } else {E.innerHTML='';E.style.display='none'}
+}
+Q.addEventListener('click',e=>{
+  const b=e.target.closest('.opt');if(b&&!b.disabled){const i=+b.closest('.q').dataset.i,j=+b.dataset.j;st.ans[st.g][i]=j;save();mark(i,j);upd();return}
+  if(e.target.id==='rs'){st.ans[st.g]={};save();render();document.getElementById('qz').scrollIntoView()}
+});
+document.getElementById('t7').onclick=()=>{st.g='7';save();render();scrollTo(0,0)};
+document.getElementById('t8').onclick=()=>{st.g='8';save();render();scrollTo(0,0)};
+render();
+}
+</script>
+</body>
+</html>
