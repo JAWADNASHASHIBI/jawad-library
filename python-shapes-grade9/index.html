@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الرسم بالبايثون – الصف التاسع</title>
+<meta name="claude:search" content="صفحة تعلّم ذاتي بالعربية لطالبات الصف التاسع لتعلّم رسم الأشكال الهندسية بلغة بايثون ومكتبة السلحفاة داخل Google Colab. دروس متتابعة مع أكواد قابلة للنسخ ومعاينة متحركة للشكل المتوقّع ومستكشف للمضلعات المنتظمة. تنتهي بمهمة تقييم للفصل الأول مع جدول علامات وقائمة تقييم ذاتي. تشبه دفتر رياضيات مربعات مع سلحفاة ترسم.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly classroom, clear steps, calm and confident
+   IDEA: a squared maths notebook where a turtle draws with an orange pen
+   PICTURE: live canvas of the turtle drawing square, triangle, circle with angle labels
+   COLOUR+TYPE: paper white with blue grid, deep teal ink, orange pen accent; Cairo + JetBrains Mono for code
+   LAYOUT: hero with picture + start steps, sticky lesson links, lesson cards (text | code | preview), graded task, self-check */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b2531);--paper:light-dark(#f4f8fc,#10303e);--grid:light-dark(#dce8f3,#1a4152);--ink:light-dark(#0d3b4f,#e6f1f6);--mute:light-dark(#4d6a78,#9fbac6);--pen:#ff6b2c;--teal:light-dark(#0d3b4f,#7fd0e6);--line:light-dark(#d5e1ea,#24485a);--code:light-dark(#0d3b4f,#06161e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Cairo,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.25;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(24px,3.2vw,32px)}h3{font-size:19px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:auto}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-family:"JetBrains Mono",monospace}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:10px;font:600 16px Cairo,sans-serif;text-decoration:none;border:2px solid var(--teal);color:var(--teal);background:transparent;cursor:pointer}
+.btn.main{background:var(--pen);border-color:var(--pen);color:#fff}
+.btn:focus-visible,input:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(32px,5vw,50px);font-weight:800;line-height:1.1}
+.hero p{color:var(--mute);max-width:34em}
+.start{counter-reset:s;list-style:none;padding:0;margin:18px 0 22px}
+.start li{counter-increment:s;padding-inline-start:44px;position:relative;margin:8px 0}
+.start li::before{content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--teal);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:15px}
+.stage{background:var(--bg);border:2px solid var(--teal);border-radius:16px;aspect-ratio:4/3;position:relative;box-shadow:8px 8px 0 var(--pen)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<header class="band hero">
+ <div class="wrap">
+  <div>
+   <h1>نرسم بالبايثون: مربع، مثلث، دائرة… وأكثر</h1>
+   <p>صفحة تعلّم ذاتي للصف التاسع. ستكتبين أوامر بسيطة تحرّك "سلحفاة" تحمل قلمًا، فترسم الأشكال الهندسية وتكتشفين سرّ زواياها.</p>
+   <ol class="start">
+    <li>افتحي Google Colab بحساب المدرسة وأنشئي دفترًا جديدًا.</li>
+    <li>سمّي الدفتر باسمك: <code>اسمك_رسم_بايثون</code></li>
+    <li>انسخي كود كل درس بزر «نسخ»، والصقيه في خلية، ثم اضغطي ▶️.</li>
+   </ol>
+   <a class="btn main" href="https://colab.research.google.com/#create=true" target="_blank" rel="noopener">افتحي Colab ←</a>
+   <a class="btn" href="#task">المهمة المطلوبة</a>
+  </div>
+  <div class="stage"><canvas id="hero"></canvas></div>
+ </div>
+</header>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:8px max(5vw,16px)}
+.nav a{flex:none;padding:6px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.nav a:hover{background:var(--paper)}
+@media(max-width:900px){.nav{position:static}}
+</style>
+<nav class="nav scroll" aria-label="الدروس">
+ <a href="#l0">التجهيز</a><a href="#l1">أول خط</a><a href="#l2">المربع</a><a href="#l3">المثلث</a><a href="#l4">المضلعات</a><a href="#l5">الدائرة</a><a href="#l6">الألوان</a><a href="#l7">الدالة</a><a href="#l8">تحديات</a><a href="#task">المهمة</a><a href="#check">تقييم ذاتي</a>
+</nav>
+
+<style>
+.lesson{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);padding-block:clamp(28px,4vw,48px);border-bottom:1px solid var(--line)}
+.lesson .n{color:var(--pen);font-weight:800;font-size:15px}
+.lesson p,.lesson li{max-width:38em}
+.tip{background:var(--paper);border-inline-start:4px solid var(--pen);padding:10px 14px;border-radius:8px;margin:12px 0}
+.todo{border:2px dashed var(--teal);border-radius:10px;padding:10px 14px;margin-top:12px}
+.todo b{color:var(--pen)}
+.codebox{position:relative;margin:0 0 14px}
+.codebox pre{direction:ltr;text-align:left;background:var(--code);color:#e9f5fa;padding:16px 16px 16px;border-radius:12px;margin:0;font-size:15px;line-height:1.6}
+.codebox .copy{position:absolute;top:8px;right:8px;min-height:36px;padding:4px 12px;font-size:14px;background:#ffffff1a;color:#fff;border-color:#ffffff55}
+.prev{background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px;border:1px solid var(--line);border-radius:12px;aspect-ratio:16/10;position:relative}
+.prev canvas{position:absolute;inset:0;width:100%;height:100%}
+.cap{font-size:14px;color:var(--mute);margin-top:6px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.cap button{min-height:36px;font-size:14px;padding:2px 12px}
+table{border-collapse:collapse;width:100%;margin:10px 0}th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:start}th{font-size:15px;color:var(--mute)}
+td code{white-space:nowrap}
+@media(max-width:820px){.lesson{grid-template-columns:1fr}}
+</style>
+<main class="band" style="padding-top:0">
+<div class="wrap" id="lessons"></div>
+
+<style>
+.explore{background:var(--paper);border-radius:16px;padding:clamp(18px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;margin-top:36px}
+.big{font-size:clamp(40px,7vw,72px);font-weight:800;color:var(--pen);line-height:1}
+input[type=range]{width:100%;accent-color:var(--pen);height:44px}
+@media(max-width:820px){.explore{grid-template-columns:1fr}}
+</style>
+<section class="explore wrap" aria-labelledby="exT">
+ <div>
+  <h2 id="exT">مستكشف المضلعات</h2>
+  <p>حرّكي المؤشر وغيّري عدد الأضلاع. لاحظي زاوية الدوران، وماذا يحدث للشكل كلما زاد عدد الأضلاع.</p>
+  <label for="nr">عدد الأضلاع: <b id="nv">5</b></label>
+  <input id="nr" type="range" min="3" max="36" value="5">
+  <div>زاوية الدوران = 360 ÷ <span id="nv2">5</span> =</div>
+  <div class="big" id="ang">72°</div>
+ </div>
+ <div class="prev"><canvas id="exc"></canvas></div>
+</section>
+</main>
+
+<style>
+.task{background:var(--teal);color:var(--bg)}
+.task h2{font-size:clamp(28px,4vw,40px)}
+.task .grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.task table{color:var(--bg)}.task th{color:inherit;opacity:.8}.task td,.task th{border-color:color-mix(in srgb,var(--bg) 30%,transparent)}
+.task td:last-child,.task th:last-child{text-align:end;white-space:nowrap}
+.task tfoot td{font-weight:800;font-size:19px;border:0}
+.task .box{background:color-mix(in srgb,var(--bg) 10%,transparent);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+.task ol li{margin:6px 0}
+.blank{display:inline-block;min-width:9em;border-bottom:2px solid var(--pen)}
+@media(max-width:820px){.task .grid{grid-template-columns:1fr}}
+</style>
+<section class="band task" id="task">
+ <div class="wrap">
+  <h2>مهمة الفصل الأول: مشهدي الهندسي بالبايثون</h2>
+  <p>المهمة جزء من علامة الحاسوب للفصل الأول. تسلّمينها دفتر Colab واحدًا باسمك يحتوي على كل البنود في الجدول.</p>
+  <div class="grid">
+   <div>
+    <table class="stack">
+     <thead><tr><th>البند المطلوب في دفترك</th><th>العلامة</th></tr></thead>
+     <tbody>
+      <tr><td>خلية نصية أولى فيها: الاسم، الصف، عنوان المشهد</td><td>5</td></tr>
+      <tr><td>مربع مرسوم بالتكرار <code>for</code></td><td>15</td></tr>
+      <tr><td>مثلث متساوي الأضلاع + خلية نصية تشرحين فيها لماذا الدوران 120°</td><td>15</td></tr>
+      <tr><td>دائرة واحدة على الأقل <code>circle</code></td><td>10</td></tr>
+      <tr><td>دالة <code>shape(n, size, c)</code> مستدعاة 3 مرات على الأقل بأشكال مختلفة</td><td>20</td></tr>
+      <tr><td>تلوين وتعبئة <code>begin_fill</code> / <code>end_fill</code></td><td>10</td></tr>
+      <tr><td>مشهد إبداعي نهائي (بيت، نجمة، زهرة، شارع…) يجمع 3 أشكال أو أكثر</td><td>20</td></tr>
+      <tr><td>ترتيب الدفتر: عنوان لكل خلية وتعليقات <code>#</code> بالكود</td><td>5</td></tr>
+     </tbody>
+     <tfoot><tr><td>المجموع</td><td>100</td></tr></tfoot>
+    </table>
+   </div>
+   <div>
+    <div class="box">
+     <h3>طريقة التسليم</h3>
+     <ol>
+      <li>تأكدي أن كل الخلايا تعمل وتظهر الرسومات.</li>
+      <li>من Colab: ملف ← حفظ (يُحفظ في Drive تلقائيًا).</li>
+      <li>في Google Classroom افتحي المهمة ← إضافة ← Google Drive ← اختاري دفترك.</li>
+      <li>اضغطي «تسليم».</li>
+     </ol>
+    </div>
+    <div class="box">
+     <h3>تفاصيل يحددها المعلم</h3>
+     <p>موعد التسليم: <span class="blank"></span></p>
+     <p style="margin:0">ملاحظة: العمل فردي. يجب أن تستطيعي شرح أي سطر في كودك.</p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.checks{list-style:none;padding:0;columns:2 280px;column-gap:32px}
+.checks label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer;break-inside:avoid}
+.checks input{width:22px;height:22px;accent-color:var(--pen);flex:none}
+.prog{height:12px;background:var(--paper);border-radius:6px;overflow:hidden;margin:12px 0 4px;max-width:520px}
+.prog i{display:block;height:100%;background:var(--pen);width:0;transition:width .3s}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:15px;text-align:center}
+</style>
+<section class="band wrap" id="check">
+ <h2>تقييم ذاتي قبل التسليم</h2>
+ <p>ضعي إشارة أمام كل ما تستطيعين فعله وحدك. اختياراتك تبقى على جهازك فقط.</p>
+ <div class="prog"><i id="pb"></i></div>
+ <div id="pt" style="font-size:15px;color:var(--mute)"></div>
+ <ul class="checks" id="cl"></ul>
+ <p class="tip"><b>سؤال تفكير:</b> ما العلاقة بين مضلع عدد أضلاعه كبير جدًا والدائرة؟ اكتبي إجابتك في خلية نصية في دفترك.</p>
+</section>
+
+<footer class="band">© جواد النشاشيبي – مجاني للاستخدام التعليمي، غير مخصص للبيع (CC BY-NC 4.0)</footer>
+
+<script>
+{
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const L=[
+{id:'l0',t:'التجهيز (مرة واحدة في كل جلسة)',p:'<p>مكتبة السلحفاة العادية لا تعمل داخل Colab، لذلك نثبّت نسخة خاصة به. شغّلي هذه الخلية أولًا وانتظري ظهور كلمة «جاهز».</p><div class="tip">⚠️ اكتبي <code>clearscreen()</code> في <b>أول سطر</b> من كل خلية رسم، وإلا لن يظهر الرسم.</div><div class="tip">إذا أغلقتِ Colab وعدتِ لاحقًا، شغّلي خلية التجهيز من جديد.</div>',c:"!pip install ColabTurtlePlus -q\nfrom ColabTurtlePlus.Turtle import *\nprint('جاهز ✅')"},
+{id:'l1',t:'أول خط',p:'<table><tr><th>الأمر</th><th>ماذا يفعل</th></tr><tr><td><code>forward(100)</code></td><td>تقدّم 100 خطوة</td></tr><tr><td><code>right(90)</code></td><td>استدر يمينًا 90°</td></tr><tr><td><code>left(90)</code></td><td>استدر يسارًا 90°</td></tr></table>',c:"clearscreen()\nforward(100)\nright(90)\nforward(50)",task:'غيّري الأرقام وارسمي حرف <b>L</b>.',d:t=>{t.fd(100);t.rt(90);t.fd(50)}},
+{id:'l2',t:'المربع… ثم التكرار for',p:'<p>المربع 4 أضلاع متساوية و4 زوايا قائمة. بدل كتابة <code>forward</code> و<code>right</code> أربع مرات، نستخدم التكرار:</p><div class="tip">انتبهي للمسافة (الإزاحة) قبل الأوامر داخل <code>for</code>، فهي التي تحدد ما يتكرر.</div>',c:"clearscreen()\nfor i in range(4):\n    forward(100)\n    right(90)",task:'ارسمي مربعًا طول ضلعه 150 وبلون أحمر، بإضافة <code>color(\'red\')</code> قبل التكرار.',d:t=>{for(let i=0;i<4;i++){t.fd(100);t.rt(90)}}},
+{id:'l3',t:'المثلث متساوي الأضلاع',p:'<p>🤔 زاوية المثلث الداخلية 60°، لكن السلحفاة تستدير <b>120°</b>. لماذا؟</p><p>لأنها تدور بالزاوية <b>الخارجية</b>: 180 − 60 = 120. ومجموع دوراتها: 3 × 120 = <b>360°</b>، أي دورة كاملة.</p>',c:"clearscreen()\nfor i in range(3):\n    forward(120)\n    left(120)",task:'جربي <code>left(60)</code> بدل 120. ماذا حدث؟ لماذا؟',d:t=>{for(let i=0;i<3;i++){t.fd(120);t.lt(120)}}},
+{id:'l4',t:'القاعدة الذهبية للمضلع المنتظم',p:'<p><b>زاوية الدوران = 360 ÷ عدد الأضلاع</b></p><table><tr><th>الشكل</th><th>الأضلاع</th><th>الدوران</th></tr><tr><td>مثلث</td><td>3</td><td>120</td></tr><tr><td>مربع</td><td>4</td><td>90</td></tr><tr><td>خماسي</td><td>5</td><td>؟</td></tr><tr><td>سداسي</td><td>6</td><td>؟</td></tr></table>',c:"clearscreen()\nn = 5   # غيّري عدد الأضلاع\nfor i in range(n):\n    forward(80)\n    left(360 / n)",task:'أكملي الجدول في دفترك، ثم جربي n = 6 و 8 و 36. استعيني بالمستكشف أسفل الدروس.',d:t=>{for(let i=0;i<5;i++){t.fd(80);t.lt(72)}}},
+{id:'l5',t:'الدائرة',p:'<p><code>circle(50)</code> ترسم دائرة نصف قطرها 50. السلحفاة تمشي حول الدائرة وتعود لنقطة البداية.</p>',c:"clearscreen()\ncolor('blue')\ncircle(50)",task:'ارسمي 3 دوائر متداخلة بأنصاف أقطار 30 و 60 و 90.',d:t=>{t.color('#2563eb');t.circle(50)}},
+{id:'l6',t:'التلوين والتعبئة',p:'<table><tr><th>الأمر</th><th>ماذا يفعل</th></tr><tr><td><code>color(\'green\')</code></td><td>لون القلم</td></tr><tr><td><code>fillcolor(\'yellow\')</code></td><td>لون التعبئة</td></tr><tr><td><code>begin_fill()</code> … <code>end_fill()</code></td><td>تعبئة الشكل بينهما</td></tr><tr><td><code>width(3)</code></td><td>سماكة القلم</td></tr><tr><td><code>penup()</code> / <code>pendown()</code></td><td>رفع / إنزال القلم</td></tr><tr><td><code>goto(x, y)</code></td><td>الانتقال إلى نقطة</td></tr></table>',c:"clearscreen()\nwidth(3)\ncolor('green')\nfillcolor('yellow')\nbegin_fill()\nfor i in range(4):\n    forward(100)\n    right(90)\nend_fill()",task:'لوّني المثلث من الدرس 3 بلون برتقالي <code>\'orange\'</code>.',d:t=>{t.width(3);t.color('#15803d');t.fill('#facc15');t.begin();for(let i=0;i<4;i++){t.fd(100);t.rt(90)}t.end()}},
+{id:'l7',t:'الدالة def: اصنعي أمرك الخاص',p:'<p>نعرّف دالة مرة واحدة، ثم نستدعيها بأي عدد أضلاع وأي طول وأي لون.</p>',c:"clearscreen()\ndef shape(n, size, c):\n    color(c)\n    for i in range(n):\n        forward(size)\n        left(360 / n)\n\nshape(3, 100, 'red')\nshape(4, 100, 'blue')\nshape(6, 60, 'green')",task:'استدعي الدالة لرسم خماسي بنفسجي <code>\'purple\'</code> طول ضلعه 70.',d:t=>{const s=(n,z,c)=>{t.color(c);for(let i=0;i<n;i++){t.fd(z);t.lt(360/n)}};s(3,100,'#dc2626');s(4,100,'#2563eb');s(6,60,'#16a34a')}},
+{id:'l8',t:'تحديات',p:'<p><b>١. البيت:</b> مربع وفوقه مثلث. تلميح: بعد المربع، ابدئي المثلث من الزاوية العليا.</p><p><b>٢. النجمة:</b> خماسية بزاوية دوران 144°. لماذا 144؟ 🤔</p><p><b>٣. الزهرة:</b> كرري الدائرة 12 مرة مع <code>right(30)</code> بين كل مرة.</p>',c:"clearscreen()\n# الزهرة\ncolor('magenta')\nfor i in range(12):\n    circle(50)\n    right(30)",task:'جربي البيت والنجمة بنفسك. أحد التحديات يمكن أن يكون مشهدك النهائي في المهمة.',d:t=>{t.color('#c026d3');for(let i=0;i<12;i++){t.circle(50);t.rt(30)}}}
+];
+document.getElementById('lessons').innerHTML=L.map((l,i)=>`<article class="lesson" id="${l.id}"><div><div class="n">الدرس ${i}</div><h2>${l.t}</h2>${l.p}${l.task?`<div class="todo"><b>✏️ مهمة:</b> ${l.task}</div>`:''}</div><div><div class="codebox"><pre><code>${esc(l.c)}</code></pre><button class="btn copy" data-i="${i}">نسخ</button></div>${l.d?`<div class="prev"><canvas id="c${i}"></canvas></div><div class="cap"><span>الشكل المتوقّع (قد يختلف الاتجاه قليلًا في Colab)</span><button class="btn" data-r="${i}">أعيدي الرسم</button></div>`:''}</div></article>`).join('');
+
+/* mini turtle: records segments, auto-fits, animates */
+function rec(fn){const S=[],F=[];let x=0,y=0,h=0,c='#0d3b4f',w=2,down=true,fc=null,poly=null;
+ const mv=d=>{const r=h*Math.PI/180,nx=x+d*Math.cos(r),ny=y+d*Math.sin(r);if(down)S.push([x,y,nx,ny,c,w]);if(poly)poly.push([nx,ny]);x=nx;y=ny};
+ const t={fd:mv,rt:a=>h-=a,lt:a=>h+=a,color:v=>c=v,width:v=>w=v,fill:v=>fc=v,begin:()=>{poly=[[x,y]]},end:()=>{F.push([poly,fc,S.length]);poly=null},
+  circle:r=>{const n=48,st=2*Math.PI*r/n;for(let i=0;i<n;i++){h+=3.75;mv(st);h+=3.75}}};
+ fn(t);return{S,F}}
+const anims=new Map();
+function play(cv,fn,speed){const R=rec(fn);let mnx=0,mny=0,mxx=0,mxy=0;R.S.forEach(s=>{mnx=Math.min(mnx,s[0],s[2]);mxx=Math.max(mxx,s[0],s[2]);mny=Math.min(mny,s[1],s[3]);mxy=Math.max(mxy,s[1],s[3])});
+ cancelAnimationFrame(anims.get(cv));const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;let k=reduce?R.S.length:0;
+ const frame=()=>{const W=cv.clientWidth,H=cv.clientHeight,dp=devicePixelRatio||1;cv.width=W*dp;cv.height=H*dp;const g=cv.getContext('2d');g.setTransform(dp,0,0,dp,0,0);
+  const sc=Math.min((W-40)/((mxx-mnx)||1),(H-40)/((mxy-mny)||1));const ox=(W-(mxx-mnx)*sc)/2-mnx*sc,oy=(H-(mxy-mny)*sc)/2+mxy*sc;const P=(a,b)=>[ox+a*sc,oy-b*sc];
+  R.F.forEach(([p,col,end])=>{if(k>=end){g.fillStyle=col;g.beginPath();p.forEach((q,i)=>{const[u,v]=P(q[0],q[1]);i?g.lineTo(u,v):g.moveTo(u,v)});g.fill()}});
+  g.lineCap='round';let last=null;for(let i=0;i<Math.min(k,R.S.length);i++){const s=R.S[i];const[a,b]=P(s[0],s[1]),[c2,d]=P(s[2],s[3]);g.strokeStyle=s[4];g.lineWidth=s[5]+.5;g.beginPath();g.moveTo(a,b);g.lineTo(c2,d);g.stroke();last=[c2,d,Math.atan2(d-b,c2-a)]}
+  if(last){g.save();g.translate(last[0],last[1]);g.rotate(last[2]);g.fillStyle='#ff6b2c';g.beginPath();g.moveTo(9,0);g.lineTo(-6,6);g.lineTo(-3,0);g.lineTo(-6,-6);g.closePath();g.fill();g.restore()}
+  if(k<R.S.length){k+=speed;anims.set(cv,requestAnimationFrame(frame))}};
+ frame();cv._redraw=()=>{k=R.S.length;frame()}}
+const ro=new ResizeObserver(es=>es.forEach(e=>e.target._redraw&&e.target._redraw()));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=+e.target.dataset.i;play(e.target,L[i].d,L[i].id==='l8'?6:1);io.unobserve(e.target)}}),{threshold:.4});
+L.forEach((l,i)=>{const cv=document.getElementById('c'+i);if(cv){cv.dataset.i=i;io.observe(cv);ro.observe(cv)}});
+
+const hero=document.getElementById('hero');
+const heroFn=t=>{t.width(3);t.color('#0d3b4f');for(let i=0;i<4;i++){t.fd(100);t.lt(90)}t.rt(0);t.color('#ff6b2c');t.fd(130);for(let i=0;i<3;i++){t.fd(100);t.lt(120)}t.fd(160);t.color('#0e7490');t.circle(50)};
+play(hero,heroFn,1);ro.observe(hero);
+
+const exc=document.getElementById('exc'),nr=document.getElementById('nr');
+const ex=()=>{const n=+nr.value,a=360/n;document.getElementById('nv').textContent=n;document.getElementById('nv2').textContent=n;document.getElementById('ang').textContent=(Number.isInteger(a)?a:a.toFixed(1))+'°';play(exc,t=>{t.width(2.5);t.color('#ff6b2c');for(let i=0;i<n;i++){t.fd(80);t.lt(a)}},Math.max(1,n/12))};
+nr.addEventListener('input',ex);ex();ro.observe(exc);
+
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-i].copy');if(b){try{await navigator.clipboard.writeText(L[+b.dataset.i].c);b.textContent='تم النسخ ✓'}catch(_){b.textContent='حدّدي النص وانسخيه'}setTimeout(()=>b.textContent='نسخ',1800)}
+ const r=e.target.closest('[data-r]');if(r){const i=+r.dataset.r;play(document.getElementById('c'+i),L[i].d,L[i].id==='l8'?6:1)}});
+
+const CK=['أحرّك السلحفاة بـ forward و right و left','أرسم مربعًا باستخدام for','أشرح لماذا يدور المثلث 120°','أحسب زاوية الدوران لأي مضلع منتظم','أرسم دائرة وألوّن شكلًا بالتعبئة','أعرّف دالة وأستدعيها بقيم مختلفة','دفتري فيه كل بنود المهمة','كل خلايا دفتري تعمل وتظهر الرسومات'];
+let saved=[];try{saved=JSON.parse(localStorage.getItem('py9-checks')||'[]')}catch(_){}
+const cl=document.getElementById('cl');
+cl.innerHTML=CK.map((c,i)=>`<li><label><input type="checkbox" data-k="${i}" ${saved.includes(i)?'checked':''}> ${c}</label></li>`).join('');
+const upd=()=>{const on=[...cl.querySelectorAll('input:checked')].map(x=>+x.dataset.k);document.getElementById('pb').style.width=on.length/CK.length*100+'%';document.getElementById('pt').textContent=`${on.length} من ${CK.length}`+(on.length===CK.length?' – أنتِ جاهزة للتسليم 🎉':'');try{localStorage.setItem('py9-checks',JSON.stringify(on))}catch(_){}};
+cl.addEventListener('change',upd);upd();
+}
+</script>
+</body>
+</html>
