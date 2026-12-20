@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اختبار البايثون – الصف التاسع</title>
+<meta name="claude:search" content="اختبار اختيار من متعدد بالعربية لطالبات الصف التاسع عن رسم الأشكال بلغة بايثون ومكتبة السلحفاة. تُدخل الطالبة اسمها وصفّها، تجيب عن 15 سؤالًا مع تلميح وشرح بعد كل إجابة، ثم تحفظ ورقة النتيجة كملف PDF لتسليمها في Google Classroom. يشبه ورقة امتحان على دفتر مربعات.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: encouraging exam, calm, one question at a time
+   IDEA: an exam sheet on squared maths paper, turtle with orange pen
+   PICTURE: the current question card is the picture; progress dots as a turtle path
+   COLOUR+TYPE: white paper + blue grid, deep teal ink, orange accent; Cairo + JetBrains Mono for code
+   LAYOUT: start card -> question card -> result sheet (A4-like) with PDF button */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b2531);--paper:light-dark(#f4f8fc,#10303e);--grid:light-dark(#dce8f3,#1a4152);--ink:light-dark(#0d3b4f,#e6f1f6);--mute:light-dark(#4d6a78,#9fbac6);--pen:#ff6b2c;--teal:light-dark(#0d3b4f,#7fd0e6);--line:light-dark(#d5e1ea,#24485a);--ok:light-dark(#15803d,#4ade80);--bad:light-dark(#b91c1c,#f87171)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--ink);font:17px/1.7 Cairo,Tahoma,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2{line-height:1.2;text-wrap:balance;margin:0 0 .4em}
+code,pre{font-family:"JetBrains Mono",monospace}pre{overflow-x:auto}code{overflow-wrap:anywhere}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 22px;border-radius:12px;font:700 17px Cairo,sans-serif;border:2px solid var(--teal);color:var(--teal);background:transparent;cursor:pointer}
+.btn.main{background:var(--pen);border-color:var(--pen);color:#fff}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,input:focus-visible,select:focus-visible,.opt:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+.card{background:var(--bg);border:2px solid var(--teal);border-radius:18px;box-shadow:8px 8px 0 var(--pen);padding:clamp(20px,4vw,40px);max-width:820px;margin:clamp(20px,5vw,56px) auto;width:calc(100% - 32px)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.start h1{font-size:clamp(30px,5vw,44px);font-weight:800}
+.start p{color:var(--mute)}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 22px;padding:0;list-style:none}
+.facts li{background:var(--paper);border-radius:10px;padding:6px 14px;font-weight:600}
+.fld{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-bottom:20px}
+.fld label{display:grid;gap:4px;font-weight:600}
+.fld input,.fld select{font:16px Cairo,sans-serif;min-height:48px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.err{color:var(--bad);font-weight:600;min-height:1.7em}
+@media(max-width:560px){.fld{grid-template-columns:1fr}}
+</style>
+<section class="card start" id="start">
+ <h1>اختبار البايثون: الرسم بالسلحفاة 🐢</h1>
+ <p>اختبار قصير على دروس «الرسم بالبايثون». اقرئي كل سؤال بهدوء. بعد كل إجابة ستظهر الإجابة الصحيحة وشرح قصير لتتعلمي منه.</p>
+ <ul class="facts"><li>15 سؤالًا</li><li>اختيار من متعدد</li><li>تلميح لكل سؤال</li><li>النتيجة ملف PDF</li></ul>
+ <form id="sf" novalidate>
+  <div class="fld">
+   <label>الاسم الكامل<input id="nm" autocomplete="name" required></label>
+   <label>الصف<select id="cls"><option value="">اختاري…</option><option>التاسع أ</option><option>التاسع ب</option><option>التاسع ج</option><option>التاسع د</option></select></label>
+  </div>
+  <div class="err" id="se" role="alert"></div>
+  <button class="btn main" type="submit">ابدئي الاختبار ←</button>
+  <a class="btn" href="../python-shapes-grade9/" style="text-decoration:none;margin-inline-start:6px">راجعي الدروس أولًا</a>
+ </form>
+</section>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;color:var(--mute);font-weight:600}
+.dots{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:18px}
+.dots i{width:18px;height:8px;border-radius:4px;background:var(--line)}
+.dots i.ok{background:var(--ok)}.dots i.no{background:var(--bad)}.dots i.cur{background:var(--pen)}
+.q h2{font-size:clamp(20px,3vw,25px)}
+.q pre{direction:ltr;text-align:left;background:#0d3b4f;color:#e9f5fa;padding:14px 16px;border-radius:12px;font-size:15px;line-height:1.6;margin:0 0 16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:start;width:100%;min-height:52px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:16px/1.6 Cairo,sans-serif;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--teal)}
+.opt b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--paper);display:grid;place-items:center;font-size:15px}
+.opt pre{margin:0;padding:8px 10px;font-size:14px;flex:1}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--bg))}
+.opt:disabled{cursor:default}
+.hint{margin-top:12px}
+.hint button{background:none;border:0;color:var(--pen);font:700 16px Cairo,sans-serif;cursor:pointer;min-height:44px;padding:0}
+.box{border-radius:12px;padding:12px 16px;margin-top:14px;background:var(--paper)}
+.fb{border-inline-start:5px solid var(--ok)}.fb.no{border-inline-start-color:var(--bad)}
+.nav{display:flex;justify-content:flex-end;margin-top:18px}
+</style>
+<section class="card q" id="quiz" hidden>
+ <div class="top"><span id="qn"></span><span id="sc"></span></div>
+ <div class="dots" id="dots"></div>
+ <div id="qbody"></div>
+ <div class="nav"><button class="btn main" id="next" disabled>التالي ←</button></div>
+</section>
+
+<style>
+.sheet{background:#fff;color:#0d3b4f}
+.sheet .hd{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;border-bottom:3px solid #0d3b4f;padding-bottom:12px;margin-bottom:14px}
+.sheet .who{display:grid;gap:2px}
+.score{text-align:center;background:#ff6b2c;color:#fff;border-radius:14px;padding:8px 18px;flex:none}
+.score b{display:block;font-size:40px;line-height:1.1}
+.msg{font-weight:700;font-size:18px;margin:6px 0 12px}
+.sheet table{width:100%;border-collapse:collapse;font-size:14px}
+.sheet th,.sheet td{border-bottom:1px solid #d5e1ea;padding:6px 8px;text-align:start;vertical-align:top}
+.sheet th{color:#4d6a78;font-weight:600}
+.sheet td:first-child{white-space:nowrap}
+.y{color:#15803d;font-weight:800}.n{color:#b91c1c;font-weight:800}
+.sheet .ft{margin-top:14px;font-size:12px;color:#4d6a78;text-align:center}
+.acts{display:flex;flex-wrap:wrap;gap:10px;max-width:820px;margin:0 auto 40px;width:calc(100% - 32px)}
+.note{max-width:820px;margin:0 auto 12px;width:calc(100% - 32px);background:var(--bg);border-radius:12px;padding:12px 16px;border:2px dashed var(--teal)}
+@media print{body{background:#fff}.acts,.note,#start,#quiz{display:none!important}.card{box-shadow:none;border:0;margin:0;width:100%;max-width:none;padding:0}}
+</style>
+<section id="result" hidden>
+ <div class="card sheet" id="sheet"></div>
+ <div class="note" id="howto"><b>التسليم:</b> اضغطي «حفظ النتيجة PDF»، ثم في Google Classroom افتحي المهمة ← إضافة ← ملف ← اختاري ملف النتيجة ← تسليم.</div>
+ <div class="acts">
+  <button class="btn main" id="pdf">حفظ النتيجة PDF ⬇</button>
+  <button class="btn" id="prt">طباعة / حفظ كـ PDF</button>
+  <button class="btn" id="again">إعادة المحاولة</button>
+ </div>
+</section>
+
+<footer style="text-align:center;color:var(--mute);font-size:14px;padding:0 16px 28px">© جواد النشاشيبي – مجاني للاستخدام التعليمي، غير مخصص للبيع (CC BY-NC 4.0)</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+<script>
+{
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const C=s=>({code:s});
+/* a: correct option index (before shuffling) */
+const Q=[
+{q:'ماذا يفعل الأمر التالي؟',code:'forward(100)',o:['تتقدّم السلحفاة 100 خطوة','تستدير السلحفاة 100 درجة','ترسم دائرة نصف قطرها 100','ترجع السلحفاة 100 خطوة للخلف'],a:0,h:'كلمة forward بالإنجليزية تعني «إلى الأمام».',e:'forward تحرّك السلحفاة إلى الأمام بعدد الخطوات المكتوب بين القوسين.'},
+{q:'ماذا يفعل الأمر right(90)؟',o:['تتقدّم 90 خطوة لليمين','تستدير يمينًا 90 درجة','ترسم زاوية 90 على اليسار','تنتقل إلى النقطة (90, 0)'],a:1,h:'right و left أوامر دوران، لا تحريك.',e:'right(90) تدير السلحفاة يمينًا ربع دورة (90°) دون أن تتحرك من مكانها.'},
+{q:'ما السطر الذي يجب أن يكون أول سطر في كل خلية رسم في Colab؟',o:[C('clearscreen()'),C('print()'),C('forward(0)'),C('import Colab')],a:0,h:'تذكّري التنبيه في بداية الدروس.',e:'clearscreen() تجهّز لوحة رسم جديدة، وبدونها لا يظهر الرسم عند إعادة تشغيل الخلية.'},
+{q:'كم مرة يتكرر ما بداخل هذا التكرار؟',code:'for i in range(4):\n    forward(100)\n    right(90)',o:['3 مرات','4 مرات','5 مرات','100 مرة'],a:1,h:'العدد داخل range هو عدد مرات التكرار.',e:'range(4) تعطي القيم 0 و1 و2 و3، أي 4 مرات، لذلك يُرسم مربع.'},
+{q:'ماذا يرسم هذا الكود؟',code:'for i in range(4):\n    forward(100)\n    right(90)',o:['مثلثًا','خطًا مستقيمًا','مربعًا','دائرة'],a:2,h:'4 أضلاع متساوية وزوايا قائمة.',e:'4 أضلاع طول كل منها 100 مع دوران 90° بعد كل ضلع = مربع.'},
+{q:'لرسم مثلث متساوي الأضلاع، بكم درجة تستدير السلحفاة بعد كل ضلع؟',o:['60','90','120','180'],a:2,h:'السلحفاة تدور بالزاوية الخارجية، لا الداخلية.',e:'الزاوية الداخلية 60°، والخارجية 180 − 60 = 120°. ومجموع الدوران 3 × 120 = 360°.'},
+{q:'ما القاعدة لحساب زاوية الدوران في مضلع منتظم عدد أضلاعه n؟',o:['180 ÷ n','360 ÷ n','360 × n','n ÷ 360'],a:1,h:'السلحفاة تكمل دورة كاملة واحدة حول الشكل.',e:'مجموع الدوران دائمًا 360°، فنقسمها على عدد الأضلاع: 360 ÷ n.'},
+{q:'كم زاوية الدوران لرسم شكل سداسي منتظم؟',o:['45','60','72','120'],a:1,h:'استخدمي القاعدة 360 ÷ عدد الأضلاع.',e:'360 ÷ 6 = 60°.'},
+{q:'ماذا يرسم الأمر circle(50)؟',o:['دائرة نصف قطرها 50','دائرة قطرها 50','50 دائرة','قوسًا طوله 50'],a:0,h:'الرقم داخل circle هو نصف القطر.',e:'circle(50) ترسم دائرة نصف قطرها 50.'},
+{q:'ما وظيفة الأمر penup()؟',o:['يغيّر لون القلم','يرفع القلم فتتحرك السلحفاة دون أن ترسم','يزيد سماكة القلم','يمسح الرسم'],a:1,h:'up تعني «إلى الأعلى».',e:'penup() ترفع القلم، فتتحرك السلحفاة بلا رسم، و pendown() تعيده للرسم.'},
+{q:'أيّ الأوامر التالية تُستخدم لتعبئة الشكل باللون؟',o:[C('begin_fill() … end_fill()'),C('color() … width()'),C('penup() … pendown()'),C('start() … stop()')],a:0,h:'fill تعني «تعبئة».',e:'نكتب begin_fill() قبل رسم الشكل و end_fill() بعده، فيُعبّأ بلون fillcolor.'},
+{q:'أيّ كود يرسم المربع بشكل صحيح؟',o:[C('for i in range(4):\n    forward(100)\n    right(90)'),C('for i in range(4):\nforward(100)\nright(90)'),C('for i in range(4)\n    forward(100)\n    right(90)'),C('for i in range[4]:\n    forward(100)\n    right(90)')],a:0,h:'انتبهي للنقطتين «:» والمسافة قبل الأوامر والأقواس.',e:'يحتاج for إلى نقطتين «:» في نهاية السطر، وإلى إزاحة (مسافة) قبل الأوامر المكررة، و range بأقواس عادية ( ).'},
+{q:'لماذا يظهر خطأ عند تشغيل هذا السطر؟',code:'Forward(100)',o:['لأن الرقم 100 كبير جدًا','لأن بايثون تفرّق بين الحروف الكبيرة والصغيرة','لأن الأمر يحتاج نقطتين في آخره','لأن forward لا تقبل أرقامًا'],a:1,h:'قارني الكلمة بما تعلمتِه في الدروس حرفًا حرفًا.',e:'الأمر الصحيح forward بحرف f صغير. Forward بحرف كبير غير معروف لبايثون.'},
+{q:'لدينا الدالة التالية. ماذا يرسم السطر الأخير؟',code:"def shape(n, size, c):\n    color(c)\n    for i in range(n):\n        forward(size)\n        left(360 / n)\n\nshape(5, 70, 'purple')",o:['مربعًا بنفسجيًا طول ضلعه 70','خماسيًا بنفسجيًا طول ضلعه 70','خماسيًا طول ضلعه 5','70 شكلًا بنفسجيًا'],a:1,h:'طابقي القيم بالترتيب: n ثم size ثم c.',e:'n = 5 أضلاع، size = 70 طول الضلع، c = purple اللون.'},
+{q:'هذا الكود يرسم شكلًا عدد أضلاعه كبير جدًا. بماذا يشبه الشكل الناتج؟',code:'for i in range(36):\n    forward(10)\n    left(10)',o:['مربع','مثلث','دائرة','خط مستقيم'],a:2,h:'كلما زاد عدد الأضلاع وصغرت، اقترب المضلع من شكل نعرفه.',e:'36 ضلعًا صغيرًا مع دوران 10° (36 × 10 = 360) يعطي شكلًا قريبًا جدًا من الدائرة.'}
+];
+const L='أبجد';
+const shuf=a=>{const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r};
+const $=id=>document.getElementById(id);
+let st=null;
+
+const optHTML=o=>typeof o==='object'?`<pre>${esc(o.code)}</pre>`:esc(o);
+const optTxt=o=>typeof o==='object'?o.code.split('\n')[0]+(o.code.includes('\n')?' …':''):o;
+
+$('sf').addEventListener('submit',e=>{e.preventDefault();const n=$('nm').value.trim(),c=$('cls').value;
+ if(n.split(/\s+/).length<2){$('se').textContent='اكتبي اسمك الكامل (الاسم واسم العائلة على الأقل).';return}
+ if(!c){$('se').textContent='اختاري صفّك.';return}
+ $('se').textContent='';
+ st={name:n,cls:c,start:new Date(),items:shuf(Q).map(q=>{const ord=shuf(q.o.map((_,i)=>i));return{q,ord,pick:null,hint:false}}),i:0};
+ $('start').hidden=true;$('quiz').hidden=false;render()});
+
+function render(){const it=st.items[st.i],q=it.q,ok=st.items.filter(x=>x.pick!==null&&x.pick===x.q.a).length,done=st.items.filter(x=>x.pick!==null).length;
+ $('qn').textContent=`السؤال ${st.i+1} من ${st.items.length}`;$('sc').textContent=`الصحيحة: ${ok} من ${done}`;
+ $('dots').innerHTML=st.items.map((x,k)=>`<i class="${k===st.i?'cur':x.pick===null?'':x.pick===x.q.a?'ok':'no'}"></i>`).join('');
+ const ans=it.pick!==null;
+ $('qbody').innerHTML=`<h2>${esc(q.q)}</h2>${q.code?`<pre><code>${esc(q.code)}</code></pre>`:''}<div class="opts">${it.ord.map((oi,k)=>{let cl='';if(ans){if(oi===q.a)cl='ok';else if(oi===it.pick)cl='no'}return`<button class="opt ${cl}" data-o="${oi}" ${ans?'disabled':''}><b>${L[k]}</b><span style="flex:1">${optHTML(q.o[oi])}</span></button>`}).join('')}</div>`+
+  (ans?`<div class="box fb ${it.pick===q.a?'':'no'}" role="status"><b>${it.pick===q.a?'أحسنتِ! إجابة صحيحة ✓':'ليست الإجابة الصحيحة.'}</b> ${esc(q.e)}</div>`:`<div class="hint">${it.hint?`<div class="box">💡 ${esc(q.h)}</div>`:'<button id="hb">💡 أريد تلميحًا</button>'}</div>`);
+ $('next').disabled=!ans;$('next').textContent=st.i===st.items.length-1?'عرض النتيجة ←':'التالي ←';
+ }
+
+$('qbody').addEventListener('click',e=>{const it=st.items[st.i];if(e.target.id==='hb'){it.hint=true;render();return}
+ const b=e.target.closest('.opt');if(!b||b.disabled)return;it.pick=+b.dataset.o;render();$('next').focus()});
+$('next').addEventListener('click',()=>{if(st.i<st.items.length-1){st.i++;render();window.scrollTo({top:0})}else finish()});
+
+function finish(){const tot=st.items.length,ok=st.items.filter(x=>x.pick===x.q.a).length,pct=Math.round(ok/tot*100);
+ const d=new Date(),ds=`${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}`,mins=Math.max(1,Math.round((d-st.start)/60000));
+ const msg=pct>=90?'ممتاز! أنتِ تتقنين الرسم بالبايثون 🌟':pct>=75?'جيد جدًا! راجعي الأسئلة الخاطئة فقط.':pct>=55?'جيد، تحتاجين مراجعة بعض الدروس.':'لا بأس، راجعي الدروس وأعيدي المحاولة 💪';
+ const hints=st.items.filter(x=>x.hint).length;
+ $('sheet').innerHTML=`<div class="hd"><div class="who"><h2 style="font-size:24px">نتيجة اختبار البايثون – الرسم بالسلحفاة</h2><div><b>الاسم:</b> ${esc(st.name)}</div><div><b>الصف:</b> ${esc(st.cls)}</div><div><b>التاريخ:</b> ${ds} &nbsp; <b>المدة:</b> ${mins} دقيقة &nbsp; <b>تلميحات:</b> ${hints}</div></div><div class="score"><b>${ok}/${tot}</b>${pct}%</div></div>
+ <div class="msg">${msg}</div>
+ <table><thead><tr><th>#</th><th>السؤال</th><th>إجابتك</th><th>الصحيحة</th><th></th></tr></thead><tbody>${st.items.map((x,k)=>{const y=x.pick===x.q.a;return`<tr><td>${k+1}</td><td>${esc(x.q.q)}${x.q.code&&!x.q.code.includes('\n')?`<br><code dir="ltr">${esc(x.q.code)}</code>`:''}</td><td dir="auto">${esc(optTxt(x.q.o[x.pick]))}</td><td dir="auto">${y?'':esc(optTxt(x.q.o[x.q.a]))}</td><td class="${y?'y':'n'}">${y?'✓':'✗'}</td></tr>`}).join('')}</tbody></table>
+ <div class="ft">© جواد النشاشيبي – مجاني للاستخدام التعليمي، غير مخصص للبيع (CC BY-NC 4.0)</div>`;
+ st.file=`نتيجة_بايثون_${st.name.replace(/\s+/g,'_')}.pdf`;
+ $('quiz').hidden=true;$('result').hidden=false;window.scrollTo({top:0})}
+
+$('pdf').addEventListener('click',async()=>{const b=$('pdf');
+ if(!window.htmlToImage||!window.jspdf){window.print();return}
+ b.disabled=true;b.textContent='جارٍ تجهيز الملف…';
+ const w=document.createElement('div');w.className='sheet';w.dir='rtl';w.style.cssText='position:fixed;top:0;left:0;z-index:-1;width:760px;padding:28px;background:#fff;color:#0d3b4f;font:15px/1.6 Cairo,Tahoma,sans-serif';w.innerHTML=$('sheet').innerHTML;document.body.appendChild(w);
+ try{await document.fonts.ready;
+  const url=await htmlToImage.toJpeg(w,{quality:.95,pixelRatio:2,backgroundColor:'#ffffff'});
+  const img=new Image();img.src=url;await img.decode();
+  const pdf=new jspdf.jsPDF({unit:'mm',format:'a4'}),pw=194,ph=img.height*pw/img.width,page=281;
+  for(let y=0;y<ph;y+=page){if(y)pdf.addPage();pdf.addImage(url,'JPEG',8,8-y,pw,ph)}
+  pdf.save(st.file);b.textContent='تم الحفظ ✓ (في التنزيلات)'}
+ catch(_){b.textContent='لم ينجح، استخدمي زر الطباعة'}
+ finally{w.remove()}
+ setTimeout(()=>{b.disabled=false;b.textContent='حفظ النتيجة PDF ⬇'},4000)});
+$('prt').addEventListener('click',()=>window.print());
+$('again').addEventListener('click',()=>{$('result').hidden=true;$('start').hidden=false;window.scrollTo({top:0})});
+}
+</script>
+</body>
+</html>
